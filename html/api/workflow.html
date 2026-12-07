@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>工作流模块 &#8212; MCV Workflow  文档</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+
+    <script src="../_static/documentation_options.js?v=1663b99f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/workflow';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="敏感信息模块" href="credential.html" />
+    <link rel="prev" title="钩子系统" href="hooks.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="网页导航">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MCV Workflow  文档</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="当前页面">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="章节导航">
+  <p class="bd-links__title" role="heading" aria-level="1">章节导航</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API 参考</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="config.html">配置模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html">命令行接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="job.html">作业渲染</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hooks.html">钩子系统</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">工作流模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="credential.html">敏感信息模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="util.html">工具模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resources.html">资源管理模块</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">变更日志</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="初始页面">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../reference.html" class="nav-link">参考</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API 参考</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">工作流模块</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="id1">
+<h1>工作流模块<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>完整工作流通过 MCV Application 和 <code class="docutils literal notranslate"><span class="pre">takflow.build.build(context)</span></code> 生成。仅执行流程阶段时使用 <code class="docutils literal notranslate"><span class="pre">workflow</span> <span class="pre">generate</span></code> 或 <code class="docutils literal notranslate"><span class="pre">takflow.build.run_stage(context,</span> <span class="pre">&quot;workflow&quot;)</span></code>。</p>
+<section id="module-mcv_workflow.flow.system">
+<span id="suite-flow"></span><h2>Suite / Flow 构建(构建层)<a class="headerlink" href="#module-mcv_workflow.flow.system" title="链接到此标题。">#</a></h2>
+<p>流程构建入口模块(构建层)。</p>
+<p>定义 MCV GFS 系统的节点树结构(<code class="docutils literal notranslate"><span class="pre">McvGfsSystem</span></code> / <code class="docutils literal notranslate"><span class="pre">create_suite</span></code>),
+支持 ecFlow 和 Takler 后端，由 <code class="xref py py-mod docutils literal notranslate"><span class="pre">mcv_workflow.application</span></code> 接入公共生成阶段。</p>
+<p>术语约定(四层,不可混用):</p>
+<ul class="simple">
+<li><p>workflow —— 产品层:用户生成的整套工作流
+(<code class="docutils literal notranslate"><span class="pre">WorkflowConfig</span></code> / <code class="docutils literal notranslate"><span class="pre">workflow</span> <span class="pre">generate</span></code> 命令)。</p></li>
+<li><p>system —— 领域构建器:被建模的 MCV-GFS 业务系统(<code class="docutils literal notranslate"><span class="pre">McvGfsSystem</span></code>,
+沿用 CEMC <code class="docutils literal notranslate"><span class="pre">CmaGfsSystem</span></code> 惯例)。</p></li>
+<li><p>suite —— 引擎顶节点的 canonical 名(ecflow 词汇,takflow 抽象层既定;
+takler 后端的 <code class="docutils literal notranslate"><span class="pre">Flow</span></code> 过 backend 边界即映射为 suite,故本层即使在
+takler 后端下也一律称 suite)。</p></li>
+<li><p>flow —— 包名 <code class="docutils literal notranslate"><span class="pre">mcv_workflow.flow</span></code> 专指领域构建层；在 Takler 后端内部指顶节点。</p></li>
+</ul>
+<dl class="py class">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mcv_workflow.flow.system.</span></span><span class="sig-name descname"><span class="pre">McvGfsSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.workflow.WorkflowConfig"><span class="pre">WorkflowConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">WorkflowEngine</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="仅关键字参数分隔符 (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variables</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem" title="链接到此定义。">#</a></dt>
+<dd><p>基类：<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(位于 Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>MCV GFS 工作流系统。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.name" title="链接到此定义。">#</a></dt>
+<dd><p>Suite / Flow 节点名称。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.config">
+<span class="sig-name descname"><span class="pre">config</span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.config" title="链接到此定义。">#</a></dt>
+<dd><p>工作流配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.WorkflowConfig">WorkflowConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.engine">
+<span class="sig-name descname"><span class="pre">engine</span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.engine" title="链接到此定义。">#</a></dt>
+<dd><p>工作流引擎。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>WorkflowEngine</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.prepare_component">
+<span class="sig-name descname"><span class="pre">prepare_component</span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.prepare_component" title="链接到此定义。">#</a></dt>
+<dd><p>观测组件。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mcv_workflow.flow.prepare.PrepareComponent" title="mcv_workflow.flow.prepare.PrepareComponent">PrepareComponent</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.fcst_component">
+<span class="sig-name descname"><span class="pre">fcst_component</span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.fcst_component" title="链接到此定义。">#</a></dt>
+<dd><p>预报组件。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mcv_workflow.flow.fcst.FcstComponent" title="mcv_workflow.flow.fcst.FcstComponent">FcstComponent</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.data_component">
+<span class="sig-name descname"><span class="pre">data_component</span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.data_component" title="链接到此定义。">#</a></dt>
+<dd><p>数据组件。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mcv_workflow.flow.post.DataComponent" title="mcv_workflow.flow.post.DataComponent">DataComponent</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.admin_component">
+<span class="sig-name descname"><span class="pre">admin_component</span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.admin_component" title="链接到此定义。">#</a></dt>
+<dd><p>运维面板组件。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mcv_workflow.flow.admin.AdminComponent" title="mcv_workflow.flow.admin.AdminComponent">AdminComponent</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.jobs_dir">
+<span class="sig-name descname"><span class="pre">jobs_dir</span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.jobs_dir" title="链接到此定义。">#</a></dt>
+<dd><p>编译后作业文件目录。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.build_suite">
+<span class="sig-name descname"><span class="pre">build_suite</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.build_suite" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.setup">
+<span class="sig-name descname"><span class="pre">setup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.setup" title="链接到此定义。">#</a></dt>
+<dd><p>在 Suite / Flow 节点上添加变量。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>node</strong> (<em>Node</em>) -- Suite / Flow 节点。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.admin">
+<span class="sig-name descname"><span class="pre">admin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.admin" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.time_triggers">
+<span class="sig-name descname"><span class="pre">time_triggers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.time_triggers" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.prepare">
+<span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.prepare" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.build_prepare">
+<span class="sig-name descname"><span class="pre">build_prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cycle_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.build_prepare" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.main">
+<span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.main" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.build_main">
+<span class="sig-name descname"><span class="pre">build_main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cycle_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.build_main" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.post">
+<span class="sig-name descname"><span class="pre">post</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.post" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.build_data">
+<span class="sig-name descname"><span class="pre">build_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cycle_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.build_data" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.McvGfsSystem.housekeep">
+<span class="sig-name descname"><span class="pre">housekeep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.system.McvGfsSystem.housekeep" title="链接到此定义。">#</a></dt>
+<dd><p>构建 housekeep 组件，与 prepare / main / post 平行。</p>
+<p>每日清理任务，由 <code class="docutils literal notranslate"><span class="pre">time_triggers/housekeep</span></code> 时间信号触发（与各时次
+trigger 触发对应组件的方式一致），按 <code class="docutils literal notranslate"><span class="pre">housekeep.clear_day</span></code> 清理
+运行时次目录。family 本身独立于 prepare / main / post 的启用状态挂载；
+任务 trigger 额外要求最末端启用组件（post ← main ← prepare）的 YMD 已
+推进到本 family 的 YMD,避免清理掉仍在使用的时次运行目录。</p>
+<p>配置 <code class="docutils literal notranslate"><span class="pre">databank.base_dir</span></code> 时（GDA / GMF 热启动）追加
+<code class="docutils literal notranslate"><span class="pre">clear_databank</span></code> 任务，滚动清理 DATABANK 接力区。
+ecFlow 启用归档时追加 <code class="docutils literal notranslate"><span class="pre">clear_archive</span></code>，与运行目录清理共用触发条件。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mcv_workflow.flow.system.create_suite">
+<span class="sig-prename descclassname"><span class="pre">mcv_workflow.flow.system.</span></span><span class="sig-name descname"><span class="pre">create_suite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.workflow.WorkflowConfig"><span class="pre">WorkflowConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">WorkflowEngine</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="仅关键字参数分隔符 (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variables</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.system.create_suite" title="链接到此定义。">#</a></dt>
+<dd><p>根据配置创建 Suite / Flow。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.WorkflowConfig"><em>WorkflowConfig</em></a>) -- 工作流配置对象。</p></li>
+<li><p><strong>engine</strong> (<em>WorkflowEngine</em>) -- 工作流引擎。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>包含 <code class="docutils literal notranslate"><span class="pre">suite_name</span></code> 和 <code class="docutils literal notranslate"><span class="pre">suite</span></code> 的字典。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(位于 Python v3.15)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-mcv_workflow.flow.base">
+<span id="id2"></span><h2>组件基类<a class="headerlink" href="#module-mcv_workflow.flow.base" title="链接到此标题。">#</a></h2>
+<p>工作流组件基类模块。</p>
+<p>定义工作流组件的基类，支持 ecflow 和 takler 后端。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mcv_workflow.flow.base.BaseContainer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mcv_workflow.flow.base.</span></span><span class="sig-name descname"><span class="pre">BaseContainer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.workflow.WorkflowConfig"><span class="pre">WorkflowConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">WorkflowEngine</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.base.BaseContainer" title="链接到此定义。">#</a></dt>
+<dd><p>基类：<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(位于 Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>工作流组件基类。</p>
+<p>设施载体：提供 <code class="docutils literal notranslate"><span class="pre">config</span></code> / <code class="docutils literal notranslate"><span class="pre">engine</span></code> / <code class="docutils literal notranslate"><span class="pre">hook_registry</span></code> 装配与
+<code class="docutils literal notranslate"><span class="pre">_execute_hook()</span></code> 钩子执行。基类不声明统一的 <code class="docutils literal notranslate"><span class="pre">build</span></code> 签名——
+各组件的 <code class="docutils literal notranslate"><span class="pre">build</span></code> 是同名约定而非多态契约（system.py 均按具体类型
+直接调用）：周期驱动组件约定 <code class="docutils literal notranslate"><span class="pre">build(node,</span> <span class="pre">cycle_name)</span></code> ，无时次
+组件（如 <code class="docutils literal notranslate"><span class="pre">AdminComponent</span></code> ）用 <code class="docutils literal notranslate"><span class="pre">build(node)</span></code> 。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.base.BaseContainer.config">
+<span class="sig-name descname"><span class="pre">config</span></span><a class="headerlink" href="#mcv_workflow.flow.base.BaseContainer.config" title="链接到此定义。">#</a></dt>
+<dd><p>工作流配置对象。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.WorkflowConfig">WorkflowConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.base.BaseContainer.engine">
+<span class="sig-name descname"><span class="pre">engine</span></span><a class="headerlink" href="#mcv_workflow.flow.base.BaseContainer.engine" title="链接到此定义。">#</a></dt>
+<dd><p>工作流引擎。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>WorkflowEngine</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.base.BaseContainer.hook_registry">
+<span class="sig-name descname"><span class="pre">hook_registry</span></span><a class="headerlink" href="#mcv_workflow.flow.base.BaseContainer.hook_registry" title="链接到此定义。">#</a></dt>
+<dd><p>引擎钩子注册表。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="hooks.html#mcv_workflow.hooks.engine.EngineHookRegistry" title="mcv_workflow.hooks.engine.EngineHookRegistry">EngineHookRegistry</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-mcv_workflow.flow.admin">
+<span id="id3"></span><h2>运维面板组件<a class="headerlink" href="#module-mcv_workflow.flow.admin" title="链接到此标题。">#</a></h2>
+<p>运维面板组件模块。</p>
+<p>定义工作流中的运维（Admin）组件，构建 <code class="docutils literal notranslate"><span class="pre">admin</span></code> family 的内容：
+全局开关任务 <code class="docutils literal notranslate"><span class="pre">toggles</span></code>、静态资料准备 <code class="docutils literal notranslate"><span class="pre">databank/</span></code> 与 GDA 冷启动链 <code class="docutils literal notranslate"><span class="pre">spinup/</span></code>。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mcv_workflow.flow.admin.AdminComponent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mcv_workflow.flow.admin.</span></span><span class="sig-name descname"><span class="pre">AdminComponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.workflow.WorkflowConfig"><span class="pre">WorkflowConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">WorkflowEngine</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prepare_component</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mcv_workflow.flow.prepare.PrepareComponent" title="mcv_workflow.flow.prepare.PrepareComponent"><span class="pre">PrepareComponent</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fcst_component</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mcv_workflow.flow.fcst.FcstComponent" title="mcv_workflow.flow.fcst.FcstComponent"><span class="pre">FcstComponent</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="仅关键字参数分隔符 (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.admin.AdminComponent" title="链接到此定义。">#</a></dt>
+<dd><p>基类：<a class="reference internal" href="#mcv_workflow.flow.base.BaseContainer" title="mcv_workflow.flow.base.BaseContainer"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseContainer</span></code></a></p>
+<p>运维面板组件（ <code class="docutils literal notranslate"><span class="pre">admin</span></code> ）。</p>
+<p>无时次 family：不挂 YMD repeat、不经时次循环， <code class="docutils literal notranslate"><span class="pre">build</span></code> 签名无
+<code class="docutils literal notranslate"><span class="pre">cycle_name</span></code> （见 <code class="docutils literal notranslate"><span class="pre">BaseContainer</span></code> 的同名约定说明）。</p>
+<p>内容：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">toggles</span></code> 任务——全局开关事件面板（ <code class="docutils literal notranslate"><span class="pre">model_no_upload</span></code> /
+<code class="docutils literal notranslate"><span class="pre">model_no_archive</span></code> / <code class="docutils literal notranslate"><span class="pre">data_no_upload</span></code> / <code class="docutils literal notranslate"><span class="pre">data_no_archive</span></code> ），
+fcst/post 组件的 upload/archive family 以事件表达式引用。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spinup/</span></code> ——GDA 一次性冷启动链（仅 GDA 挂载），复用
+PrepareComponent / FcstComponent 的公开方法构建，业务脚本零分叉。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">databank/</span></code> ——需要 h2l 插值时提供手动静态底图拷贝，默认完成。</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.admin.AdminComponent.prepare_component">
+<span class="sig-name descname"><span class="pre">prepare_component</span></span><a class="headerlink" href="#mcv_workflow.flow.admin.AdminComponent.prepare_component" title="链接到此定义。">#</a></dt>
+<dd><p>观测准备组件（spinup 链复用 copy_dir / bckg_ncep_gfs）。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mcv_workflow.flow.prepare.PrepareComponent" title="mcv_workflow.flow.prepare.PrepareComponent">PrepareComponent</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.admin.AdminComponent.fcst_component">
+<span class="sig-name descname"><span class="pre">fcst_component</span></span><a class="headerlink" href="#mcv_workflow.flow.admin.AdminComponent.fcst_component" title="链接到此定义。">#</a></dt>
+<dd><p>预报组件（spinup 链复用 forecast）。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mcv_workflow.flow.fcst.FcstComponent" title="mcv_workflow.flow.fcst.FcstComponent">FcstComponent</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.admin.AdminComponent.jobs_dir">
+<span class="sig-name descname"><span class="pre">jobs_dir</span></span><a class="headerlink" href="#mcv_workflow.flow.admin.AdminComponent.jobs_dir" title="链接到此定义。">#</a></dt>
+<dd><p>作业文件目录。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.admin.AdminComponent.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.admin.AdminComponent.build" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-mcv_workflow.flow.prepare">
+<span id="id4"></span><h2>观测准备组件<a class="headerlink" href="#module-mcv_workflow.flow.prepare" title="链接到此标题。">#</a></h2>
+<p>数据准备组件模块。</p>
+<p>定义工作流中的数据准备（Prepare）组件。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mcv_workflow.flow.prepare.PrepareComponent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mcv_workflow.flow.prepare.</span></span><span class="sig-name descname"><span class="pre">PrepareComponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.workflow.WorkflowConfig"><span class="pre">WorkflowConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">WorkflowEngine</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="仅关键字参数分隔符 (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.prepare.PrepareComponent" title="链接到此定义。">#</a></dt>
+<dd><p>基类：<a class="reference internal" href="#mcv_workflow.flow.base.BaseContainer" title="mcv_workflow.flow.base.BaseContainer"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseContainer</span></code></a></p>
+<p>数据准备组件。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.prepare.PrepareComponent.jobs_dir">
+<span class="sig-name descname"><span class="pre">jobs_dir</span></span><a class="headerlink" href="#mcv_workflow.flow.prepare.PrepareComponent.jobs_dir" title="链接到此定义。">#</a></dt>
+<dd><p>作业文件目录。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.prepare.PrepareComponent.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cycle_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.prepare.PrepareComponent.build" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.prepare.PrepareComponent.copy_dir">
+<span class="sig-name descname"><span class="pre">copy_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">script_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'run_copy_dir.ecf'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.prepare.PrepareComponent.copy_dir" title="链接到此定义。">#</a></dt>
+<dd><p>删除旧运行目录并拷贝运行时目录以创建新的运行目录。</p>
+<p><code class="docutils literal notranslate"><span class="pre">script_path</span></code> 为 jobs 目录下的相对路径，spinup 链（admin/spinup）
+复用本方法时指向自带包装（include 不同的 configure 头）。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.prepare.PrepareComponent.bckg">
+<span class="sig-name descname"><span class="pre">bckg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.prepare.PrepareComponent.bckg" title="链接到此定义。">#</a></dt>
+<dd><p>按场景准备背景或初值。</p>
+<p>GMF 冷启动用 NCEP GFS 生成 MPS 初值。GDA 自循环和 GMF 暖启动
+带 DA（S5）等待 GDA 上一轮写入 XB 的槽背景。GMF 后报（S4）
+等待 GDA 同一真实起点的高分分析场。两类等待均以数据就绪为准。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.prepare.PrepareComponent.bckg_ncep_gfs">
+<span class="sig-name descname"><span class="pre">bckg_ncep_gfs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fm_bckg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">script_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'prepare/'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.prepare.PrepareComponent.bckg_ncep_gfs" title="链接到此定义。">#</a></dt>
+<dd><p>NCEP GFS 取数与 MPS 初值生成链，供 S1 和 spin-up 使用。</p>
+<p><code class="docutils literal notranslate"><span class="pre">script_prefix</span></code> 为 jobs 目录下的路径前缀，spinup 链（admin/spinup，
+AdminComponent）复用本方法时传 <code class="docutils literal notranslate"><span class="pre">admin/spinup/</span></code> （同样的业务脚本，
+包装层 include 不同）。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.prepare.PrepareComponent.obs">
+<span class="sig-name descname"><span class="pre">obs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.prepare.PrepareComponent.obs" title="链接到此定义。">#</a></dt>
+<dd><p>创建 DA 观测引入任务，由各任务分别判断资料就绪。</p>
+<p>AIREP 和 AMV 为硬失败任务。TEMP、SYNOP、SHIPS 及额外的
+SATOB 为软失败任务，DA 可以跳过缺失的可选观测。卫星和 GNSSRO
+各有独立开关与就绪判据。</p>
+<p>启用 AMV 自产时，get_conv_amv 等待 amv_qc 将 ODB 与覆盖记录
+发布到工作流可写目录。外部 AMV 使用常规观测源根。两者文件名
+相同，通过 AMV_SOURCE 显式选择来源。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.prepare.PrepareComponent.cycle_complete">
+<span class="sig-name descname"><span class="pre">cycle_complete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.prepare.PrepareComponent.cycle_complete" title="链接到此定义。">#</a></dt>
+<dd><p>创建数据准备完成标志，等待背景和所需观测任务。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-mcv_workflow.flow.fcst">
+<span id="id5"></span><h2>预报组件<a class="headerlink" href="#module-mcv_workflow.flow.fcst" title="链接到此标题。">#</a></h2>
+<p>预报组件模块。</p>
+<p>定义工作流中的预报（Forecast）组件，构建 <code class="docutils literal notranslate"><span class="pre">main/&lt;cycle&gt;/fcst</span></code> family
+（<code class="docutils literal notranslate"><span class="pre">admin/spinup/fcst</span></code> 冷启动链复用同一 <code class="docutils literal notranslate"><span class="pre">forecast()</span></code> 方法）。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mcv_workflow.flow.fcst.FcstComponent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mcv_workflow.flow.fcst.</span></span><span class="sig-name descname"><span class="pre">FcstComponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.workflow.WorkflowConfig"><span class="pre">WorkflowConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">WorkflowEngine</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="仅关键字参数分隔符 (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.fcst.FcstComponent" title="链接到此定义。">#</a></dt>
+<dd><p>基类：<a class="reference internal" href="#mcv_workflow.flow.base.BaseContainer" title="mcv_workflow.flow.base.BaseContainer"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseContainer</span></code></a></p>
+<p>预报组件。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.fcst.FcstComponent.forecast_config">
+<span class="sig-name descname"><span class="pre">forecast_config</span></span><a class="headerlink" href="#mcv_workflow.flow.fcst.FcstComponent.forecast_config" title="链接到此定义。">#</a></dt>
+<dd><p>预报配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="config.html#mcv_workflow.config.ForecastConfig" title="mcv_workflow.config.ForecastConfig">ForecastConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.fcst.FcstComponent.jobs_dir">
+<span class="sig-name descname"><span class="pre">jobs_dir</span></span><a class="headerlink" href="#mcv_workflow.flow.fcst.FcstComponent.jobs_dir" title="链接到此定义。">#</a></dt>
+<dd><p>作业文件目录。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.fcst.FcstComponent.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cycle_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.fcst.FcstComponent.build" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.fcst.FcstComponent.forecast">
+<span class="sig-name descname"><span class="pre">forecast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">script_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'main/'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.fcst.FcstComponent.forecast" title="链接到此定义。">#</a></dt>
+<dd><p>create_mcv_namelist → forecast → forecast_monitor 预报链
+（GDA 另将预报轨迹复制到下一同化窗的 XB 目录）。</p>
+<p><code class="docutils literal notranslate"><span class="pre">script_prefix</span></code> 为 jobs 目录下的路径前缀，spinup 链复用本方法时
+传 <code class="docutils literal notranslate"><span class="pre">admin/spinup/</span></code> （同样的业务脚本，包装层 include 不同）。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.fcst.FcstComponent.upload">
+<span class="sig-name descname"><span class="pre">upload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.fcst.FcstComponent.upload" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.fcst.FcstComponent.archive">
+<span class="sig-name descname"><span class="pre">archive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.fcst.FcstComponent.archive" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-mcv_workflow.flow.da">
+<span id="id6"></span><h2>资料同化组件<a class="headerlink" href="#module-mcv_workflow.flow.da" title="链接到此标题。">#</a></h2>
+<p>资料同化组件模块。</p>
+<p>定义工作流中的资料同化（DA）与 OMA 诊断任务。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mcv_workflow.flow.da.DaComponent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mcv_workflow.flow.da.</span></span><span class="sig-name descname"><span class="pre">DaComponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.workflow.WorkflowConfig"><span class="pre">WorkflowConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">WorkflowEngine</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="仅关键字参数分隔符 (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.da.DaComponent" title="链接到此定义。">#</a></dt>
+<dd><p>基类：<a class="reference internal" href="#mcv_workflow.flow.base.BaseContainer" title="mcv_workflow.flow.base.BaseContainer"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseContainer</span></code></a></p>
+<p>资料同化组件（ <code class="docutils literal notranslate"><span class="pre">main/&lt;cycle&gt;/da</span></code> ）。</p>
+<p>prepare 为外循环准备槽目录。各槽共享并发限制，全部完成后进入
+插值和内循环，随后合成高分分析场。backup 完成即放行预报；
+启用归档时，archive_analysis 独立复制高分分析场供长期留存。</p>
+<p>OMA 仅在 GDA 中运行。4DVar 的槽 0 使用本轮分析场，其余槽使用
+本轮预报轨迹，因此 OMA 等待 fcst 完成。预报只等待 da/backup，
+避免与 OMA 互相等待。GMF 的长预报默认不输出槽轨迹。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.da.DaComponent.da_config">
+<span class="sig-name descname"><span class="pre">da_config</span></span><a class="headerlink" href="#mcv_workflow.flow.da.DaComponent.da_config" title="链接到此定义。">#</a></dt>
+<dd><p>资料同化配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="config.html#mcv_workflow.config.DaConfig" title="mcv_workflow.config.DaConfig">DaConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.da.DaComponent.jobs_dir">
+<span class="sig-name descname"><span class="pre">jobs_dir</span></span><a class="headerlink" href="#mcv_workflow.flow.da.DaComponent.jobs_dir" title="链接到此定义。">#</a></dt>
+<dd><p>作业文件目录。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.da.DaComponent.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cycle_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.da.DaComponent.build" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-mcv_workflow.flow.post">
+<span id="id7"></span><h2>后处理组件<a class="headerlink" href="#module-mcv_workflow.flow.post" title="链接到此标题。">#</a></h2>
+<p>数据后处理组件模块。</p>
+<p>定义工作流中的数据后处理（Data）组件。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mcv_workflow.flow.post.</span></span><span class="sig-name descname"><span class="pre">DataComponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.workflow.WorkflowConfig"><span class="pre">WorkflowConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">WorkflowEngine</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="仅关键字参数分隔符 (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent" title="链接到此定义。">#</a></dt>
+<dd><p>基类：<a class="reference internal" href="#mcv_workflow.flow.base.BaseContainer" title="mcv_workflow.flow.base.BaseContainer"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseContainer</span></code></a></p>
+<p>数据后处理组件。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.forecast_config">
+<span class="sig-name descname"><span class="pre">forecast_config</span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.forecast_config" title="链接到此定义。">#</a></dt>
+<dd><p>预报时长与输出间隔。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="config.html#mcv_workflow.config.ForecastConfig" title="mcv_workflow.config.ForecastConfig">ForecastConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.data_config">
+<span class="sig-name descname"><span class="pre">data_config</span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.data_config" title="链接到此定义。">#</a></dt>
+<dd><p>数据配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="config.html#mcv_workflow.config.DataConfig" title="mcv_workflow.config.DataConfig">DataConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.jobs_dir">
+<span class="sig-name descname"><span class="pre">jobs_dir</span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.jobs_dir" title="链接到此定义。">#</a></dt>
+<dd><p>作业文件目录。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.forecast_length">
+<span class="sig-name descname"><span class="pre">forecast_length</span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.forecast_length" title="链接到此定义。">#</a></dt>
+<dd><p>预报时长。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(位于 Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.output_interval">
+<span class="sig-name descname"><span class="pre">output_interval</span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.output_interval" title="链接到此定义。">#</a></dt>
+<dd><p>输出间隔。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(位于 Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.forecast_steps">
+<span class="sig-name descname"><span class="pre">forecast_steps</span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.forecast_steps" title="链接到此定义。">#</a></dt>
+<dd><p>预报时效列表。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#range" title="(位于 Python v3.15)">range</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cycle_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(位于 Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.build" title="链接到此定义。">#</a></dt>
+<dd><p>构建数据后处理子系统。</p>
+<p class="rubric">备注</p>
+<p>每个时次的配置来自 <code class="docutils literal notranslate"><span class="pre">self.config.cycles</span></code> ，该配置信息是全局传递的变量。
+DataComponent 不保存其他与具体时次相关的变量。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.initial">
+<span class="sig-name descname"><span class="pre">initial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.initial" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.steps">
+<span class="sig-name descname"><span class="pre">steps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.steps" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.upload">
+<span class="sig-name descname"><span class="pre">upload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.upload" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mcv_workflow.flow.post.DataComponent.archive">
+<span class="sig-name descname"><span class="pre">archive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Node</span></span></span><a class="headerlink" href="#mcv_workflow.flow.post.DataComponent.archive" title="链接到此定义。">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="id8">
+<h2>流程构建工具函数<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h2>
+<p>调度使用 <code class="docutils literal notranslate"><span class="pre">takflow.flow.scheduling.set_scheduling</span></code>。通用引擎设置和脚本变量来自
+<code class="docutils literal notranslate"><span class="pre">takflow.flow.backend</span></code>，节点资源和提交命令由 <code class="docutils literal notranslate"><span class="pre">takflow.jobs.submission</span></code> 绑定。</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="hooks.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">钩子系统</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="credential.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">敏感信息模块</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mcv_workflow.flow.system">Suite / Flow 构建(构建层)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.name"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.config"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.config</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.engine"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.engine</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.prepare_component"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.prepare_component</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.fcst_component"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.fcst_component</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.data_component"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.data_component</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.admin_component"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.admin_component</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.jobs_dir"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.jobs_dir</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.build_suite"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.build_suite()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.setup"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.setup()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.admin"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.admin()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.time_triggers"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.time_triggers()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.prepare"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.prepare()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.build_prepare"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.build_prepare()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.main"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.main()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.build_main"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.build_main()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.post"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.post()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.build_data"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.build_data()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.McvGfsSystem.housekeep"><code class="docutils literal notranslate"><span class="pre">McvGfsSystem.housekeep()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.system.create_suite"><code class="docutils literal notranslate"><span class="pre">create_suite()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mcv_workflow.flow.base">组件基类</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.base.BaseContainer"><code class="docutils literal notranslate"><span class="pre">BaseContainer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.base.BaseContainer.config"><code class="docutils literal notranslate"><span class="pre">BaseContainer.config</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.base.BaseContainer.engine"><code class="docutils literal notranslate"><span class="pre">BaseContainer.engine</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.base.BaseContainer.hook_registry"><code class="docutils literal notranslate"><span class="pre">BaseContainer.hook_registry</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mcv_workflow.flow.admin">运维面板组件</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.admin.AdminComponent"><code class="docutils literal notranslate"><span class="pre">AdminComponent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.admin.AdminComponent.prepare_component"><code class="docutils literal notranslate"><span class="pre">AdminComponent.prepare_component</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.admin.AdminComponent.fcst_component"><code class="docutils literal notranslate"><span class="pre">AdminComponent.fcst_component</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.admin.AdminComponent.jobs_dir"><code class="docutils literal notranslate"><span class="pre">AdminComponent.jobs_dir</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.admin.AdminComponent.build"><code class="docutils literal notranslate"><span class="pre">AdminComponent.build()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mcv_workflow.flow.prepare">观测准备组件</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.prepare.PrepareComponent"><code class="docutils literal notranslate"><span class="pre">PrepareComponent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.prepare.PrepareComponent.jobs_dir"><code class="docutils literal notranslate"><span class="pre">PrepareComponent.jobs_dir</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.prepare.PrepareComponent.build"><code class="docutils literal notranslate"><span class="pre">PrepareComponent.build()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.prepare.PrepareComponent.copy_dir"><code class="docutils literal notranslate"><span class="pre">PrepareComponent.copy_dir()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.prepare.PrepareComponent.bckg"><code class="docutils literal notranslate"><span class="pre">PrepareComponent.bckg()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.prepare.PrepareComponent.bckg_ncep_gfs"><code class="docutils literal notranslate"><span class="pre">PrepareComponent.bckg_ncep_gfs()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.prepare.PrepareComponent.obs"><code class="docutils literal notranslate"><span class="pre">PrepareComponent.obs()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.prepare.PrepareComponent.cycle_complete"><code class="docutils literal notranslate"><span class="pre">PrepareComponent.cycle_complete()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mcv_workflow.flow.fcst">预报组件</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.fcst.FcstComponent"><code class="docutils literal notranslate"><span class="pre">FcstComponent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.fcst.FcstComponent.forecast_config"><code class="docutils literal notranslate"><span class="pre">FcstComponent.forecast_config</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.fcst.FcstComponent.jobs_dir"><code class="docutils literal notranslate"><span class="pre">FcstComponent.jobs_dir</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.fcst.FcstComponent.build"><code class="docutils literal notranslate"><span class="pre">FcstComponent.build()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.fcst.FcstComponent.forecast"><code class="docutils literal notranslate"><span class="pre">FcstComponent.forecast()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.fcst.FcstComponent.upload"><code class="docutils literal notranslate"><span class="pre">FcstComponent.upload()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.fcst.FcstComponent.archive"><code class="docutils literal notranslate"><span class="pre">FcstComponent.archive()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mcv_workflow.flow.da">资料同化组件</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.da.DaComponent"><code class="docutils literal notranslate"><span class="pre">DaComponent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.da.DaComponent.da_config"><code class="docutils literal notranslate"><span class="pre">DaComponent.da_config</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.da.DaComponent.jobs_dir"><code class="docutils literal notranslate"><span class="pre">DaComponent.jobs_dir</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.da.DaComponent.build"><code class="docutils literal notranslate"><span class="pre">DaComponent.build()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mcv_workflow.flow.post">后处理组件</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent"><code class="docutils literal notranslate"><span class="pre">DataComponent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.forecast_config"><code class="docutils literal notranslate"><span class="pre">DataComponent.forecast_config</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.data_config"><code class="docutils literal notranslate"><span class="pre">DataComponent.data_config</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.jobs_dir"><code class="docutils literal notranslate"><span class="pre">DataComponent.jobs_dir</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.forecast_length"><code class="docutils literal notranslate"><span class="pre">DataComponent.forecast_length</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.output_interval"><code class="docutils literal notranslate"><span class="pre">DataComponent.output_interval</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.forecast_steps"><code class="docutils literal notranslate"><span class="pre">DataComponent.forecast_steps</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.build"><code class="docutils literal notranslate"><span class="pre">DataComponent.build()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.initial"><code class="docutils literal notranslate"><span class="pre">DataComponent.initial()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.steps"><code class="docutils literal notranslate"><span class="pre">DataComponent.steps()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.upload"><code class="docutils literal notranslate"><span class="pre">DataComponent.upload()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mcv_workflow.flow.post.DataComponent.archive"><code class="docutils literal notranslate"><span class="pre">DataComponent.archive()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">流程构建工具函数</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, cemc-oper.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    由 <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0创建。
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  使用 <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0构建.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

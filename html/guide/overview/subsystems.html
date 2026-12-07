@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GDA、GMF 与运行场景 &#8212; MCV Workflow  文档</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+
+    <script src="../../_static/documentation_options.js?v=1663b99f"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=540d3cec"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guide/overview/subsystems';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="时次、同化窗与预报时效" href="time.html" />
+    <link rel="prev" title="MCV 系统的组成与作用" href="components.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="网页导航">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MCV Workflow  文档</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="当前页面">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="章节导航">
+  <p class="bd-links__title" role="heading" aria-level="1">章节导航</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">1. MCV 系统概述</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="components.html">MCV 系统的组成与作用</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">GDA、GMF 与运行场景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="time.html">时次、同化窗与预报时效</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">数据区位与数据流转</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtime.html">生成过程、运行方式与职责边界</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tasks/index.html">2. 运行流程与任务详解</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/admin/index.html">admin：管理与一次性任务</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/admin/toggles.html">admin/toggles：上传与归档事件面板</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/admin/databank_static.html">admin/databank/prepare_static：静态底图发布</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tasks/admin/spinup/index.html">admin/spinup：GDA 一次性冷启动链</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/admin/spinup/background.html">spin-up 背景与 MPS 初值生成</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/admin/spinup/forecast.html">spin-up 预报、监控与首窗发布</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tasks/time_triggers.html">time_triggers：时间触发</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/prepare/index.html">prepare：运行准备与资料预处理</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/prepare/copy_dir.html">prepare/{cycle}/copy_dir：建立时次运行目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/prepare/background_coldstart.html">S1 冷启动背景：GFS 与 MPS 链</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/prepare/background_relay.html">接力背景检查：XB 与 GDA 分析场</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tasks/prepare/observations/index.html">prepare/obs：观测引入与公共契约</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/airep.html">get_conv_airep：引入 AIREP 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/amv.html">get_conv_amv：引入外部或自产 AMV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/synop.html">get_conv_synop：引入 SYNOP 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/temp.html">get_conv_temp：引入 TEMP 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/ships.html">get_conv_ships：引入 SHIPS 预留资料</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/satob.html">get_conv_satob：引入额外 SATOB 资料</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/satellite.html">get_sat_obs：引入卫星观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/gnssro.html">get_gnssro_obs：引入 GNSSRO 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/amv_qc.html">amv_qc：AMV 自产质检与发布</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/prepare/completion.html">prepare 完成标志与日期推进</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/da/index.html">main/da：资料同化与 OMA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/prepare.html">da/prepare：DA 输入、槽目录与配置准备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/outer.html">da/outer/slots/{slot}：逐槽外循环</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/autobc.html">da/autobc：自动偏差订正占位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/interp_h2l.html">da/interp_h2l：准备低分内循环输入</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/inner.html">da/inner：低分内循环极小化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/interp_l2h.html">da/interp_l2h：合成并发布高分分析场</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/backup.html">da/backup：收集 DA 产物并形成预报就绪点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/archive_analysis.html">da/archive_analysis：高分分析场长期归档</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/oma_prepare.html">da/oma/prepare：准备 OMA 槽背景与 AMO 配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/oma_outer.html">da/oma/outer/slots/{slot}：逐槽 OMA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/fcst/index.html">main/fcst：模式积分与产品交接</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/create_mcv_namelist.html">fcst/create_mcv_namelist：准备模式积分输入</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/forecast.html">fcst/forecast：运行 MCV 模式积分</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/forecast_monitor.html">fcst/forecast_monitor：逐时效检查与放行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/archive_traj.html">fcst/archive_traj：发布下一轮 GDA 槽背景</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/archive_bin.html">fcst/archive_bin：逐时效归档模式产品</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/completion.html">main 完成标志与日期推进</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/post/index.html">post/data：数据后处理与 GRIB2 交接</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/initial.html">post/data/initial：查找模式输入并发布时效事件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/prepare_post.html">post/data/prepare_post：重建单时效工作目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/do_post.html">post/data/do_post：运行单时效后处理程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/grib2_orig.html">post/data/grib2_orig：收集单时效 GRIB2 产品</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/archive_grib2_orig.html">post/data/archive_grib2_orig：归档 GRIB2 产品</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/completion.html">post 完成标志与日期推进</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/housekeep/index.html">housekeep 清理任务</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/housekeep/clear_run_dir.html">housekeep/clear_run_dir：清理过期时次运行目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/housekeep/clear_databank.html">housekeep/clear_databank：滚动清理接力数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/housekeep/clear_archive.html">clear_archive 归档清理</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../scenarios/index.html">3. 运行场景</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s1_gmf_cold.html">S1：GMF 冷启动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s2_spinup.html">S2：GDA 首次 spin-up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s3_gda_cycling.html">S3：GDA 循环同化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s4_gmf_reforecast.html">S4：GMF 后报</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s5_gmf_warm_da.html">S5：GMF 业务暖启动</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">4. 输入资料与数据管理</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/external_inputs.html">外部输入资料</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../data/static.html">静态数据</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../data/static_databank.html">DATABANK 静态底图准备</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/run_dir.html">时次运行目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/databank.html">DATABANK 接力区</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/observations.html">观测资料与就绪策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/amv_qc.html">AMV 自产质检</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/archive.html">长期归档</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/retention.html">数据保留与清理策略</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../runtime/index.html">5. 生成、部署与运行</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../runtime/generation.html">标准构建与生成目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../runtime/shell.html">Shell 运行方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../runtime/ecflow.html">ecFlow 运行方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../runtime/takler.html">takler 运行方式（实验性）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../runtime/resources.html">作业资源与 orvix 提交</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../maintenance/index.html">6. 运行监控与维护</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/monitoring.html">状态、日志与成功判据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/rerun.html">单任务和单时次重跑</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/late_data.html">数据迟到、超时与恢复</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/updates.html">修改配置与更新工作流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/history.html">清理后的历史试验复跑</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">7. 参考手册</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">命令行工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/config.html">配置文件说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/tasks.html">任务索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">目录与文件索引</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="初始页面">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">用户指南</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">1. MCV 系统概述</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">GDA、GMF 与运行场景</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="gdagmf">
+<h1>GDA、GMF 与运行场景<a class="headerlink" href="#gdagmf" title="链接到此标题。">#</a></h1>
+<p>MCV 的运行形态按业务依赖分为 <strong>GDA 循环同化子系统</strong> 和 <strong>GMF 预报子系统</strong>。它们使用同一套生成器和基础任务脚本，但可以分别生成、部署和运行各自的工作流。场景用于选择“哪个子系统、使用什么初值、是否执行 DA”，而不是选择 Shell 或 ecFlow。</p>
+<section id="gda">
+<h2>GDA：循环同化与背景续接<a class="headerlink" href="#gda" title="链接到此标题。">#</a></h2>
+<p>GDA 的核心是一个按时次推进的循环：</p>
+<ol class="arabic simple">
+<li><p>读取上一轮预报保存的槽背景，并引入本轮观测；</p></li>
+<li><p>执行资料同化，形成本轮分析场和 DA 接力产物；</p></li>
+<li><p>从分析场启动较短的模式积分，保存同化窗所需的轨迹；</p></li>
+<li><p>将轨迹按有效时刻整理为下一轮 XB 槽背景，并在本轮预报完成后执行 OMA。</p></li>
+</ol>
+<p>下图强调数据如何形成闭环，不表示完整的任务 trigger 树：</p>
+<pre  class="mermaid">
+        flowchart LR
+   previous[&quot;上一轮 XB 槽背景&quot;] --&gt; da[&quot;本轮 GDA 资料同化&quot;]
+   obs[&quot;本轮观测&quot;] --&gt; da
+   da --&gt; analysis[&quot;本轮分析场与 DA 产物&quot;]
+   analysis --&gt; fcst[&quot;本轮 GDA 轨迹预报&quot;]
+   fcst --&gt; archive[&quot;archive_traj&lt;br/&gt;按有效时刻整理轨迹&quot;]
+   archive --&gt; next[&quot;下一轮 XB 槽背景&quot;]
+   next --&gt; nextda[&quot;下一轮 GDA 资料同化&quot;]
+   analysis --&gt; oma[&quot;OMA&quot;]
+   fcst --&gt; oma
+   analysis --&gt; s4[&quot;S4：GMF 直接使用分析场&quot;]
+   next --&gt; s5[&quot;S5：GMF 使用 GDA 槽背景&quot;]
+    </pre><p>因此，GDA 的正常背景来自自己的上一轮，而不是每轮重新从 NCEP GFS 冷启动。GDA 的分析场、下一轮背景和 OMA 是不同用途的产物：分析场可供本轮预报及 S4 使用，槽背景供下一轮 GDA 和 S5 使用，OMA 则在本轮预报轨迹可用后执行。</p>
+<section id="id1">
+<h3>首次启动与正常循环<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h3>
+<p>首轮没有上一轮背景，需要先执行一次 S2 spin-up。S2 复用 NCEP GFS/MPS 和模式预报能力，生成首个目标同化窗的 XB；完成后，目标时次的背景检查任务才能放行 S3 的 DA。</p>
+<ul class="simple">
+<li><p><strong>S2</strong> 回答“第一套 XB 从哪里来”，需要手动设置目标标称时次并显式放行一次性链；</p></li>
+<li><p><strong>S3</strong> 回答“后续每轮如何持续运行”，使用上一轮 XB，不重复执行 spin-up；</p></li>
+<li><p>日常 suite begin 或整体 requeue 不应被理解为会自动完成 S2。</p></li>
+</ul>
+<p>完整 spin-up 时间公式和操作见 <a class="reference internal" href="../scenarios/s2_spinup.html"><span class="doc">S2：GDA 首次 spin-up</span></a>，正常循环场景见 <a class="reference internal" href="../scenarios/s3_gda_cycling.html"><span class="doc">S3：GDA 循环同化</span></a>。</p>
+</section>
+</section>
+<section id="gmf-gda">
+<h2>GMF：从外部初值或 GDA 接力结果启动预报<a class="headerlink" href="#gmf-gda" title="链接到此标题。">#</a></h2>
+<p>GMF 面向一次完整预报，可按初值来源和是否再次同化分为三种形态：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 28.0%" />
+<col style="width: 18.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>形态</p></th>
+<th class="head"><p>初始资料</p></th>
+<th class="head"><p>GMF 中是否 DA</p></th>
+<th class="head"><p>运行链特点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>S1</p></td>
+<td><p>NCEP GFS，经 MPS 转换</p></td>
+<td><p>否</p></td>
+<td><p>prepare 的冷启动链完成后直接进入 GMF 预报，可独立于 GDA 运行</p></td>
+</tr>
+<tr class="row-odd"><td><p>S4</p></td>
+<td><p>GDA 同轮高分分析场</p></td>
+<td><p>否</p></td>
+<td><p>等待分析场就绪后直接进入 GMF 长预报，不再执行 MPS 或 DA</p></td>
+</tr>
+<tr class="row-even"><td><p>S5</p></td>
+<td><p>GDA 提供的槽背景</p></td>
+<td><p>是</p></td>
+<td><p>GMF 自行引入观测和执行 DA，再从自己的分析场启动长预报</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>S4 与 S5 都依赖 GDA，但依赖的数据和自身任务不同：只需要使用已有分析场、不在 GMF 中重新同化时选择 S4；需要 GMF 自己的同化过程和分析产物时选择 S5。S5 的 DA 产物写入独立的 <code class="docutils literal notranslate"><span class="pre">PDA_results_gmf</span></code> 分区，不与 GDA 的 <code class="docutils literal notranslate"><span class="pre">PDA_results</span></code> 混用。</p>
+<p>GDA 与 GMF 之间通过实际数据衔接，而不是通过两个 Suite 之间的直接任务 trigger 衔接。GMF 的背景或分析场检查任务会等待相应文件就绪；DATABANK 接力区清理后，S4 也可以从长期归档读取历史 GDA 分析场。具体路径见 <a class="reference internal" href="../data/databank.html"><span class="doc">DATABANK 接力区</span></a>。</p>
+</section>
+<section id="s1s5">
+<h2>S1–S5 场景关系总览<a class="headerlink" href="#s1s5" title="链接到此标题。">#</a></h2>
+<p>四种常规运行场景和一次性首次启动过程的关系如下。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 25.0%" />
+<col style="width: 43.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>场景</p></th>
+<th class="head"><p>初值与 DA</p></th>
+<th class="head"><p>用途</p></th>
+<th class="head"><p>主要衔接</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../scenarios/s1_gmf_cold.html"><span class="doc">S1：GMF 冷启动</span></a></p></td>
+<td><p>GMF；NCEP GFS；无 DA</p></td>
+<td><p>经 MPS 冷启动并直接预报，流程较短，可独立用于入门和试验</p></td>
+<td><p>不依赖已有 GDA 循环</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../scenarios/s2_spinup.html"><span class="doc">S2：GDA 首次 spin-up</span></a></p></td>
+<td><p>GDA 首次启动；NCEP GFS；一次性链</p></td>
+<td><p>建立首个 GDA 同化窗的 XB 槽背景</p></td>
+<td><p>完成后进入 S3；不是日常循环场景</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../scenarios/s3_gda_cycling.html"><span class="doc">S3：GDA 循环同化</span></a></p></td>
+<td><p>GDA；上一轮槽背景；启用 DA</p></td>
+<td><p>循环执行同化、轨迹预报和 OMA</p></td>
+<td><p>为下一轮 GDA 以及 S4/S5 提供数据</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../scenarios/s4_gmf_reforecast.html"><span class="doc">S4：GMF 后报</span></a></p></td>
+<td><p>GMF；GDA 同轮分析场；无 DA</p></td>
+<td><p>从已有分析场直接启动 GMF 长预报，适用于后报等用途</p></td>
+<td><p>可读取 DATABANK 或长期归档中的 GDA 分析场</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../scenarios/s5_gmf_warm_da.html"><span class="doc">S5：GMF 业务暖启动</span></a></p></td>
+<td><p>GMF；GDA 槽背景；启用 DA</p></td>
+<td><p>在 GMF 中自行同化后启动长预报</p></td>
+<td><p>与 GDA 共用背景和观测，使用独立 DA 产物分区</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>场景字段、默认值矩阵和非法组合见 <a class="reference internal" href="../scenarios/index.html"><span class="doc">3. 运行场景</span></a>。选择场景后仍需单独选择流程控制方式；例如 S1 既可以使用 Shell，也可以使用 ecFlow。</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="components.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">MCV 系统的组成与作用</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="time.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">时次、同化窗与预报时效</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gda">GDA：循环同化与背景续接</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">首次启动与正常循环</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gmf-gda">GMF：从外部初值或 GDA 接力结果启动预报</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#s1s5">S1–S5 场景关系总览</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, cemc-oper.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    由 <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0创建。
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  使用 <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0构建.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

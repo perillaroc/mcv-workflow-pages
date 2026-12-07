@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>作业资源与 orvix 提交 &#8212; MCV Workflow  文档</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+
+    <script src="../../_static/documentation_options.js?v=1663b99f"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=540d3cec"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guide/runtime/resources';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="6. 运行监控与维护" href="../maintenance/index.html" />
+    <link rel="prev" title="takler 运行方式（实验性）" href="takler.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="网页导航">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MCV Workflow  文档</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="当前页面">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="章节导航">
+  <p class="bd-links__title" role="heading" aria-level="1">章节导航</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../overview/index.html">1. MCV 系统概述</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview/components.html">MCV 系统的组成与作用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview/subsystems.html">GDA、GMF 与运行场景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview/time.html">时次、同化窗与预报时效</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview/data.html">数据区位与数据流转</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview/runtime.html">生成过程、运行方式与职责边界</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tasks/index.html">2. 运行流程与任务详解</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/admin/index.html">admin：管理与一次性任务</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/admin/toggles.html">admin/toggles：上传与归档事件面板</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/admin/databank_static.html">admin/databank/prepare_static：静态底图发布</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tasks/admin/spinup/index.html">admin/spinup：GDA 一次性冷启动链</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/admin/spinup/background.html">spin-up 背景与 MPS 初值生成</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/admin/spinup/forecast.html">spin-up 预报、监控与首窗发布</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tasks/time_triggers.html">time_triggers：时间触发</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/prepare/index.html">prepare：运行准备与资料预处理</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/prepare/copy_dir.html">prepare/{cycle}/copy_dir：建立时次运行目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/prepare/background_coldstart.html">S1 冷启动背景：GFS 与 MPS 链</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/prepare/background_relay.html">接力背景检查：XB 与 GDA 分析场</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tasks/prepare/observations/index.html">prepare/obs：观测引入与公共契约</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/airep.html">get_conv_airep：引入 AIREP 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/amv.html">get_conv_amv：引入外部或自产 AMV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/synop.html">get_conv_synop：引入 SYNOP 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/temp.html">get_conv_temp：引入 TEMP 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/ships.html">get_conv_ships：引入 SHIPS 预留资料</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/satob.html">get_conv_satob：引入额外 SATOB 资料</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/satellite.html">get_sat_obs：引入卫星观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/gnssro.html">get_gnssro_obs：引入 GNSSRO 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tasks/prepare/observations/amv_qc.html">amv_qc：AMV 自产质检与发布</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/prepare/completion.html">prepare 完成标志与日期推进</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/da/index.html">main/da：资料同化与 OMA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/prepare.html">da/prepare：DA 输入、槽目录与配置准备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/outer.html">da/outer/slots/{slot}：逐槽外循环</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/autobc.html">da/autobc：自动偏差订正占位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/interp_h2l.html">da/interp_h2l：准备低分内循环输入</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/inner.html">da/inner：低分内循环极小化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/interp_l2h.html">da/interp_l2h：合成并发布高分分析场</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/backup.html">da/backup：收集 DA 产物并形成预报就绪点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/archive_analysis.html">da/archive_analysis：高分分析场长期归档</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/oma_prepare.html">da/oma/prepare：准备 OMA 槽背景与 AMO 配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/da/oma_outer.html">da/oma/outer/slots/{slot}：逐槽 OMA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/fcst/index.html">main/fcst：模式积分与产品交接</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/create_mcv_namelist.html">fcst/create_mcv_namelist：准备模式积分输入</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/forecast.html">fcst/forecast：运行 MCV 模式积分</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/forecast_monitor.html">fcst/forecast_monitor：逐时效检查与放行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/archive_traj.html">fcst/archive_traj：发布下一轮 GDA 槽背景</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/archive_bin.html">fcst/archive_bin：逐时效归档模式产品</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/fcst/completion.html">main 完成标志与日期推进</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/post/index.html">post/data：数据后处理与 GRIB2 交接</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/initial.html">post/data/initial：查找模式输入并发布时效事件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/prepare_post.html">post/data/prepare_post：重建单时效工作目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/do_post.html">post/data/do_post：运行单时效后处理程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/grib2_orig.html">post/data/grib2_orig：收集单时效 GRIB2 产品</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/archive_grib2_orig.html">post/data/archive_grib2_orig：归档 GRIB2 产品</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/post/completion.html">post 完成标志与日期推进</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tasks/housekeep/index.html">housekeep 清理任务</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/housekeep/clear_run_dir.html">housekeep/clear_run_dir：清理过期时次运行目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/housekeep/clear_databank.html">housekeep/clear_databank：滚动清理接力数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks/housekeep/clear_archive.html">clear_archive 归档清理</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../scenarios/index.html">3. 运行场景</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s1_gmf_cold.html">S1：GMF 冷启动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s2_spinup.html">S2：GDA 首次 spin-up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s3_gda_cycling.html">S3：GDA 循环同化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s4_gmf_reforecast.html">S4：GMF 后报</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scenarios/s5_gmf_warm_da.html">S5：GMF 业务暖启动</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">4. 输入资料与数据管理</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/external_inputs.html">外部输入资料</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../data/static.html">静态数据</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../data/static_databank.html">DATABANK 静态底图准备</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/run_dir.html">时次运行目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/databank.html">DATABANK 接力区</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/observations.html">观测资料与就绪策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/amv_qc.html">AMV 自产质检</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/archive.html">长期归档</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/retention.html">数据保留与清理策略</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">5. 生成、部署与运行</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="generation.html">标准构建与生成目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shell.html">Shell 运行方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ecflow.html">ecFlow 运行方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="takler.html">takler 运行方式（实验性）</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">作业资源与 orvix 提交</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../maintenance/index.html">6. 运行监控与维护</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/monitoring.html">状态、日志与成功判据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/rerun.html">单任务和单时次重跑</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/late_data.html">数据迟到、超时与恢复</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/updates.html">修改配置与更新工作流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/history.html">清理后的历史试验复跑</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">7. 参考手册</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">命令行工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/config.html">配置文件说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/tasks.html">任务索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">目录与文件索引</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="初始页面">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">用户指南</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">5. 生成、部署与运行</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">作业资源与 orvix 提交</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="orvix">
+<h1>作业资源与 orvix 提交<a class="headerlink" href="#orvix" title="链接到此标题。">#</a></h1>
+<p>MCV 将“流程如何控制”“作业在哪里运行”“资源如何提交”分成三个独立选择。配置正确还必须落实到实际生成作业和 MPI 启动命令，不能只看 YAML 字段名。</p>
+<section id="id1">
+<h2>三个独立层次<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 27.0%" />
+<col style="width: 30.0%" />
+<col style="width: 43.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>层次</p></th>
+<th class="head"><p>配置</p></th>
+<th class="head"><p>实际作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>流程控制</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow_mode=shell/ecflow/takler</span></code></p></td>
+<td><p>顺序 runner、ecFlow 定义或实验性 takler 定义</p></td>
+</tr>
+<tr class="row-odd"><td><p>作业执行</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workload.workload_type=slurm/shell</span></code></p></td>
+<td><p>Slurm 分配或本地执行语义</p></td>
+</tr>
+<tr class="row-even"><td><p>提交载体</p></td>
+<td><p>调度任务默认 <code class="docutils literal notranslate"><span class="pre">orvix</span></code>，ecFlow 和 Shell 可选历史 Slurm 路径。本地任务使用 <code class="docutils literal notranslate"><span class="pre">direct</span></code> 或 <code class="docutils literal notranslate"><span class="pre">orvix</span></code></p></td>
+<td><p>资源指令、提交、状态查询和终止命令</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Shell 流程控制仍可把模式作业提交到 Slurm。反之，通用 Shell workload 并不保证 MCV_global、DA 或后处理可在无 Slurm 分配的环境运行：forecast 等脚本直接使用 scontrol 和节点清单，并行任务需要按实际脚本核查。</p>
+</section>
+<section id="id2">
+<h2>全局与单任务资源<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>全局 Slurm workload 提供 project、scheduler、submit_carrier、默认 serial/normal 队列和可选 application。任务资源使用 TaskResource：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">job_type=serial/parallel</span></code> 选择资源形态和默认队列；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">queue</span></code> 可覆盖队列；</p></li>
+<li><p>parallel 使用 <code class="docutils literal notranslate"><span class="pre">nodes</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ntasks_per_node</span></code> 表示 <strong>申请侧</strong>；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">main.forecast.run_tasks_per_node</span></code> 和 <code class="docutils literal notranslate"><span class="pre">main.da.run_tasks_per_node</span></code> 单独控制 <strong>运行侧</strong> 每节点 MPI rank，默认 48；OMP 通常为 1；</p></li>
+<li><p>do_post 没有显式 -np，AMV QC 则明确 mpirun -np 1，不能从申请核数推定所有程序的实际 rank。</p></li>
+</ul>
+<p>当前通用默认示例：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 27.0%" />
+<col style="width: 31.0%" />
+<col style="width: 42.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>任务</p></th>
+<th class="head"><p>申请侧</p></th>
+<th class="head"><p>墙钟与运行侧说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>forecast</p></td>
+<td><p>16 节点×64 task</p></td>
+<td><p>6 小时；每节点 48 rank</p></td>
+</tr>
+<tr class="row-odd"><td><p>DA outer/h2l/l2h/OMA outer</p></td>
+<td><p>4 节点×64 task</p></td>
+<td><p>6 小时；每节点 48 rank</p></td>
+</tr>
+<tr class="row-even"><td><p>DA inner</p></td>
+<td><p>8 节点×64 task</p></td>
+<td><p>6 小时；每节点 48 rank</p></td>
+</tr>
+<tr class="row-odd"><td><p>post do_post</p></td>
+<td><p>4 节点×64 task</p></td>
+<td><p>5 分钟；mpirun 未显式给 rank 数</p></td>
+</tr>
+<tr class="row-even"><td><p>AMV QC</p></td>
+<td><p>largemem 1 节点×64 task</p></td>
+<td><p>默认 3 小时；实际单 rank</p></td>
+</tr>
+<tr class="row-odd"><td><p>背景/观测检查</p></td>
+<td><p>本地或 serial</p></td>
+<td><p>默认 2:10:00，来自轮询上限加 10 分钟</p></td>
+</tr>
+<tr class="row-even"><td><p>housekeep</p></td>
+<td><p>serial</p></td>
+<td><p>1 分钟；大规模删除需另评估</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这些是模板默认，不是所有网格和业务长度的性能验收值。各任务页是唯一详细资源说明。</p>
+</section>
+<section id="requeue">
+<h2>墙钟、内存和 requeue 的实际生效范围<a class="headerlink" href="#requeue" title="链接到此标题。">#</a></h2>
+<p>TaskResource 还定义 time、memory、requeue 等通用字段。ecFlow + orvix 模式下，takflow 将任务资源的 time 写入 <code class="docutils literal notranslate"><span class="pre">WALLTIME</span></code>，可覆盖模板的 walltime；未配置时继承上级变量或使用模板默认值。Shell/takler 模式继续按各模板的 walltime 生成。MCV 的 Slurm 资源模板默认输出 <code class="docutils literal notranslate"><span class="pre">requeue=false</span></code>，显式设置 <code class="docutils literal notranslate"><span class="pre">requeue:</span> <span class="pre">true</span></code> 会启用调度器自动重新排队。ecFlow 的节点重试次数另由定义中的 <code class="docutils literal notranslate"><span class="pre">ECF_TRIES</span></code> 控制，见 <a class="reference internal" href="ecflow.html"><span class="doc">ecFlow 运行方式</span></a>。AMV QC 使用调度器的默认内存设置。其他任务是否使用某字段必须检查生成结果。</p>
+<p>因此修改资源后应检查 jobs 中的 #ORVIX/#SBATCH 或相应 ecFlow 变量。不要仅因配置参考列出了 time/requeue 就声称当前任务已采用该值；也不要依赖调度器自动重跑模式积分。ecFlow 的 requeue 片段保留到原生预处理，当前作业用 <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">INCLUDE</span> <span class="pre">[ecflow]</span></code> 标明所选指令的位置；来源注释和生成期展开块的区别见 <a class="reference internal" href="generation.html"><span class="doc">标准构建与生成目录</span></a>。</p>
+</section>
+<section id="orvix-ecflow">
+<h2>orvix 资源与 ecFlow 提交<a class="headerlink" href="#orvix-ecflow" title="链接到此标题。">#</a></h2>
+<p>orvix 载体把资源写成作业内的 <code class="docutils literal notranslate"><span class="pre">#ORVIX</span> <span class="pre">key=value</span></code> 指令，包括队列、项目、节点、每节点 task、墙钟、输出和 requeue 等。ecFlow suite 使用：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ECF_JOB_CMD = orvix submit --scheduler "%ORVIX_SCHEDULER%" "%ECF_JOB%"
+ECF_KILL_CMD = orvix kill "%ECF_JOB%.info.yaml"
+ORVIX_SCHEDULER = workload.scheduler（默认 slurm，可选 donau）
+</pre></div>
+</div>
+<p>orvix 在提交时把中立资源转换为目标调度器指令。<code class="docutils literal notranslate"><span class="pre">project</span></code> 映射项目/账户资源标识，application 映射应用标签；队列和账户值必须由站点提供。<cite>queue</cite> 是当前关键字，不使用旧 partition 名称。</p>
+<p>takflow 的公共模板 helper 自动按 workflow_mode 选择资源表达方式，MCV 模板只传资源值。ecFlow 模式的作业头部通过变量引用资源值，例如并行预报：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#ORVIX queue=%QUEUE%
+#ORVIX project=%WCKEY%
+#ORVIX application=%APPLICATION%
+#ORVIX time=%WALLTIME:6:00:00%
+#ORVIX nodes=%NODES:16%
+#ORVIX ntasks-per-node=%TASKS_PER_NODE:64%
+</pre></div>
+</div>
+<p>suite 定义 <code class="docutils literal notranslate"><span class="pre">QUEUE</span></code> 为默认串行队列、<code class="docutils literal notranslate"><span class="pre">WCKEY</span></code> 为 <code class="docutils literal notranslate"><span class="pre">workload.project</span></code>、<code class="docutils literal notranslate"><span class="pre">APPLICATION</span></code> 为 <code class="docutils literal notranslate"><span class="pre">workload.application</span></code>。配置了任务资源的节点按 <code class="docutils literal notranslate"><span class="pre">job_type</span></code> 选择默认队列，显式 <code class="docutils literal notranslate"><span class="pre">queue</span></code> 优先；项目和应用名从 suite 继承。未配置 application 时不生成该变量和 application 指令。任务资源中已配置的 time、nodes、ntasks_per_node 分别写入 <code class="docutils literal notranslate"><span class="pre">WALLTIME</span></code>、<code class="docutils literal notranslate"><span class="pre">NODES</span></code>、<code class="docutils literal notranslate"><span class="pre">TASKS_PER_NODE</span></code>。后面三个引用保留模板编译值作为默认值；未配置对应变量时也能生成作业。串行任务继续省略节点数和每节点 task 指令。应用模板只提供资源参数，这些规则统一由 takflow 处理。可在 ecFlow 中调整对应节点的变量；上级变量会传递给未在下级覆盖该变量的任务，下一次作业预处理时生效，已经提交的作业保持原资源。Shell 在构建时写入有效值。takler 在创建本次作业时展开节点变量，并使用模板提供的缺省值。</p>
+<p>首次切换到这些变量引用时，需要重新生成 jobs 和工作流定义，并更新服务端定义；只替换 jobs 会缺少所需变量。YAML 资源默认值的后续修改也需要重新生成和更新定义。</p>
+<p>slsubmit6 载体保留 ecFlow 变量和 slsubmit6/slcancel4 路径，属于站点相关选择。两种载体不应在同一生成作业中混用。</p>
+</section>
+<section id="shell-runner">
+<h2>Shell runner 的提交与监控<a class="headerlink" href="#shell-runner" title="链接到此标题。">#</a></h2>
+<p>Shell runner 的 <code class="docutils literal notranslate"><span class="pre">run_copy_dir.sh</span></code> 固定本地执行。forecast 遵循 workload 的选择。本地任务省略载体或显式指定 <code class="docutils literal notranslate"><span class="pre">direct</span></code> 时直接运行，选择 <code class="docutils literal notranslate"><span class="pre">orvix</span></code> 时指定 <code class="docutils literal notranslate"><span class="pre">--scheduler</span> <span class="pre">local</span></code>。调度任务默认通过 ORVIX 使用配置的 scheduler。调度任务的历史值 <code class="docutils literal notranslate"><span class="pre">slsubmit6</span></code> 选择 <code class="docutils literal notranslate"><span class="pre">sbatch</span> <span class="pre">--parsable</span></code>。本地任务配置该值会在生成前报错。</p>
+<p>orvix 路径使用 <code class="docutils literal notranslate"><span class="pre">jobs/&lt;task&gt;.sh.info.yaml</span></code> 保存作业信息，并在提交前删除旧 info。运行机需要 Bash 4+、orvix 和 python3。runner 使用 Python 标准库读取 <code class="docutils literal notranslate"><span class="pre">orvix</span> <span class="pre">status</span> <span class="pre">&lt;info.yaml&gt;</span> <span class="pre">--format</span> <span class="pre">json</span></code>，在途作业默认每 10 秒查询一次。</p>
+<ul class="simple">
+<li><p>Slurm 或 Donau 确认 COMPLETED 后继续，包括 Donau 的原始状态 DONE。</p></li>
+<li><p>PENDING、RUNNING 和 Slurm 的 COMPLETING 继续轮询。</p></li>
+<li><p>失败、取消、超时、Slurm REVOKED、查询失败或状态无法判读时，runner 以 6 停止。</p></li>
+<li><p>ORVIX local 的 FINISHED 只说明进程已结束。runner 提示“无法确认业务结果”，以 6 停止后续步骤。直接本地执行则传递脚本实际退出码。</p></li>
+<li><p>提交命令返回非零或返回空 job ID 时，runner 以 3 退出，状态查询次数为零。</p></li>
+</ul>
+<p>Slurm 标准输出/错误位于生成目录 logs/，文件名按作业名和 job id 生成。runner 终端另记录提交与状态轮询，二者都需保留。</p>
+</section>
+<section id="id3">
+<h2>检查清单<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p>核对全局账户、队列、scheduler 和 submit_carrier；</p></li>
+<li><p>核对每个计算任务的申请节点、task、墙钟和实际 MPI rank；</p></li>
+<li><p>检查生成作业中的资源指令，而不是只看 YAML；</p></li>
+<li><p>确认 orvix/调度器命令在提交环境可用，info.yaml 和日志目录可写；</p></li>
+<li><p>通过小规模 HPC 测试测量耗时、内存和输出规模，再调整模板/配置；</p></li>
+<li><p>未显式启用自动 requeue 时，保持默认关闭并与人工恢复流程配合，避免重复写共享产品。</p></li>
+</ol>
+<p>配置字段见 <a class="reference internal" href="../reference/config.html"><span class="doc">配置文件说明</span></a>，Shell 控制见 <a class="reference internal" href="shell.html"><span class="doc">Shell 运行方式</span></a>，ecFlow 控制见 <a class="reference internal" href="ecflow.html"><span class="doc">ecFlow 运行方式</span></a>，失败恢复见 <a class="reference internal" href="../maintenance/rerun.html"><span class="doc">单任务和单时次重跑</span></a>。</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="takler.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">takler 运行方式（实验性）</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../maintenance/index.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">6. 运行监控与维护</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">三个独立层次</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">全局与单任务资源</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requeue">墙钟、内存和 requeue 的实际生效范围</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orvix-ecflow">orvix 资源与 ecFlow 提交</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shell-runner">Shell runner 的提交与监控</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">检查清单</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, cemc-oper.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    由 <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0创建。
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  使用 <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0构建.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GDA 首次启动与首轮循环 &#8212; MCV Workflow  文档</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+
+    <script src="../_static/documentation_options.js?v=1663b99f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/gda_first_start';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="用户指南" href="../guide/index.html" />
+    <link rel="prev" title="GMF 冷启动预报（ecFlow）" href="s1_ecflow.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="网页导航">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MCV Workflow  文档</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="当前页面">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="章节导航">
+  <p class="bd-links__title" role="heading" aria-level="1">章节导航</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">安装与环境准备</a></li>
+<li class="toctree-l1"><a class="reference internal" href="s1_shell.html">GMF 冷启动预报（Shell）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="s1_ecflow.html">GMF 冷启动预报（ecFlow）</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">GDA 首次启动与首轮循环</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="初始页面">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">快速开始</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">GDA 首次启动与首轮循环</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="gda">
+<h1>GDA 首次启动与首轮循环<a class="headerlink" href="#gda" title="链接到此标题。">#</a></h1>
+<p>本教程串联 GDA 首次启动所需的最小路径：准备静态底图，执行一次 S2 spin-up，验收首窗 XB，再恢复 S3 正常循环。默认不启用 AMV 自产和后处理，避免把额外专题混入首次启动。</p>
+<section id="id1">
+<h2>目标与前提<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>目标示例为 SPINUP_T0=2024070100，即让标称 2024070100 的正常 GDA 时次获得首窗背景。默认真实目标起点 T0=2024063021，spin-up 实际从 2024063015 起报，GFS run 为 2024063012。</p>
+<p>开始前确认：</p>
+<ul class="simple">
+<li><p>程序、MPS/MCV 固定资料、NCEPLIBS、ODC 和 ecFlow/orvix/Slurm 环境可用；</p></li>
+<li><p>GFS 2024063012 run 至少包含 spin-up 初值所需 f003；</p></li>
+<li><p>首轮正常 DA 的 conv、卫星观测和 bcor 已准备；</p></li>
+<li><p>run、output、DATABANK 和归档使用隔离目录，没有需要保留的同名旧产品；</p></li>
+<li><p>本教程只提供操作模板，实际命令由用户在 HPC 执行，生成验证不等于实跑。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>最小完整配置<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>进入 <code class="docutils literal notranslate"><span class="pre">/path/to/workflow/deploy/</span></code>，创建 <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">project_base_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/program"</span>
+<span class="nt">run_base_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/run/gda-first"</span>
+<span class="nt">output_repo_base_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"../build/gda-first"</span>
+<span class="nt">machine_name</span><span class="p">:</span><span class="w"> </span><span class="s">"hpc2023"</span>
+<span class="nt">workflow_name</span><span class="p">:</span><span class="w"> </span><span class="s">"mcv_gda_first"</span>
+<span class="nt">workflow_mode</span><span class="p">:</span><span class="w"> </span><span class="s">"ecflow"</span>
+<span class="nt">script_invoke_mode</span><span class="p">:</span><span class="w"> </span><span class="s">"inline"</span>
+
+<span class="nt">scenario</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">subsystem</span><span class="p">:</span><span class="w"> </span><span class="s">"gda"</span>
+<span class="w">  </span><span class="nt">enable_da</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">admin</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">spinup</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">lead_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="w">    </span><span class="nt">gfs_run_offset_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-3</span>
+<span class="nt">cycle_timing</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">interval_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="w">  </span><span class="nt">start_offset_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-3</span>
+
+<span class="nt">databank</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">base_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/gda-first/DATABANK/GLOBAL"</span>
+<span class="w">  </span><span class="nt">keep_days</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="nt">inputs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ncep_gfs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">base_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/ncep/gfs"</span>
+<span class="w">  </span><span class="nt">observations</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">conv</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">base_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/obs/conv"</span>
+<span class="w">    </span><span class="nt">sat</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">base_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/obs/atovs"</span>
+<span class="nt">environment</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">libraries</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">nceplibs_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/nceplibs"</span>
+<span class="w">    </span><span class="nt">odc_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/odc"</span>
+
+<span class="nt">workload</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">workload_type</span><span class="p">:</span><span class="w"> </span><span class="s">"slurm"</span>
+<span class="w">  </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;project&gt;"</span>
+<span class="nt">scheduling</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scheduling_type</span><span class="p">:</span><span class="w"> </span><span class="s">"RepeatDate"</span>
+<span class="w">  </span><span class="nt">start_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20240701</span>
+<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20240703</span>
+<span class="nt">cycles</span><span class="p">:</span>
+<span class="w">  </span><span class="s">"00"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">cycle_label</span><span class="p">:</span><span class="w"> </span><span class="s">"00"</span><span class="p p-Indicator">,</span><span class="nt"> time</span><span class="p">:</span><span class="w"> </span><span class="s">"03:40"</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="s">"06"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">cycle_label</span><span class="p">:</span><span class="w"> </span><span class="s">"06"</span><span class="p p-Indicator">,</span><span class="nt"> time</span><span class="p">:</span><span class="w"> </span><span class="s">"09:40"</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="s">"12"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">cycle_label</span><span class="p">:</span><span class="w"> </span><span class="s">"12"</span><span class="p p-Indicator">,</span><span class="nt"> time</span><span class="p">:</span><span class="w"> </span><span class="s">"15:40"</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="s">"18"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">cycle_label</span><span class="p">:</span><span class="w"> </span><span class="s">"18"</span><span class="p p-Indicator">,</span><span class="nt"> time</span><span class="p">:</span><span class="w"> </span><span class="s">"21:40"</span><span class="p p-Indicator">}</span>
+
+<span class="nt">enable_archive</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">archive</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">hpc_archive_base_dir</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/gda-first/archive"</span>
+<span class="nt">main</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">forecast</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">forecast_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
+<span class="w">    </span><span class="nt">output_interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="nt">enable_post</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">housekeep</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">clear_day</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">  </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="s">"03:00"</span>
+</pre></div>
+</div>
+<p>完整场景解释见 <a class="reference internal" href="../guide/scenarios/s2_spinup.html"><span class="doc">S2：GDA 首次 spin-up</span></a> 和 <a class="reference internal" href="../guide/scenarios/s3_gda_cycling.html"><span class="doc">S3：GDA 循环同化</span></a>。示例释放时刻需按站点调整。</p>
+</section>
+<section id="id3">
+<h2>生成工作流<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mcv-workflow<span class="w"> </span>resource<span class="w"> </span>copy<span class="w"> </span>--config-file<span class="w"> </span>config.yaml
+mcv-workflow<span class="w"> </span>config<span class="w"> </span>generate<span class="w"> </span>--config-file<span class="w"> </span>config.yaml
+mcv-workflow<span class="w"> </span>job<span class="w"> </span>generate<span class="w"> </span>--config-file<span class="w"> </span>config.yaml
+mcv-workflow<span class="w"> </span>workflow<span class="w"> </span>generate<span class="w"> </span>--config-file<span class="w"> </span>config.yaml
+</pre></div>
+</div>
+<p>检查生成的 <code class="docutils literal notranslate"><span class="pre">mcv_gda_first.def</span></code> 含 admin/spinup、四个标称时次、DA/OMA 和 housekeep。admin/spinup 默认 defstatus complete，不会被普通 begin 自动执行。</p>
+</section>
+<section id="h2l">
+<h2>准备 h2l 静态底图<a class="headerlink" href="#h2l" title="链接到此标题。">#</a></h2>
+<p>默认外网格 0.25°、内网格 1.0°，需要 h2l 底图 <code class="docutils literal notranslate"><span class="pre">mcv_input_res1.0.nc</span></code>。先将部署源放在 <code class="docutils literal notranslate"><span class="pre">PROJECT_BASE_DIR/SHARE/DATABANK_STATIC/XB/</span></code>，再发布到 DATABANK。可在已生成资源的 HPC 环境显式执行：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PROJECT_BASE_DIR</span><span class="o">=</span><span class="s2">"/path/to/program"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">DATABANK_BASE_DIR</span><span class="o">=</span><span class="s2">"/path/to/gda-first/DATABANK/GLOBAL"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">DA_L_RES</span><span class="o">=</span><span class="s2">"1.0"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">OUTPUT_REPO_BASE</span><span class="o">=</span><span class="s2">"/path/to/workflow/build/gda-first"</span>
+bash<span class="w"> </span><span class="s2">"</span><span class="nv">$OUTPUT_REPO_BASE</span><span class="s2">/scripts/admin/databank/prepare_static.sh"</span>
+</pre></div>
+</div>
+<p>该操作复制真实文件，需先核对源的非空、网格和版本兼容性。它不在正常循环或 Shell runner 中自动执行；原子发布和 ecFlow 手动任务方式见 <a class="reference internal" href="../guide/data/static_databank.html"><span class="doc">DATABANK 静态底图准备</span></a>。</p>
+</section>
+<section id="id4">
+<h2>加载并暂时隔离正常循环<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ECF_HOST</span><span class="o">=</span><span class="s2">"&lt;ecflow_host&gt;"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ECF_PORT</span><span class="o">=</span><span class="s2">"&lt;ecflow_port&gt;"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">DEF</span><span class="o">=</span><span class="s2">"</span><span class="nv">$OUTPUT_REPO_BASE</span><span class="s2">/mcv_gda_first.def"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">SUITE</span><span class="o">=</span><span class="s2">"/mcv_gda_first"</span>
+ec<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>ecflow_client<span class="w"> </span>--host<span class="w"> </span><span class="s2">"</span><span class="nv">$ECF_HOST</span><span class="s2">"</span><span class="w"> </span>--port<span class="w"> </span><span class="s2">"</span><span class="nv">$ECF_PORT</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+
+ec<span class="w"> </span>--load<span class="w"> </span><span class="s2">"</span><span class="nv">$DEF</span><span class="s2">"</span>
+ec<span class="w"> </span>--suspend<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/prepare"</span>
+ec<span class="w"> </span>--suspend<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/main"</span>
+ec<span class="w"> </span>--suspend<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/housekeep"</span>
+ec<span class="w"> </span>--suspend<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/time_triggers/housekeep"</span>
+ec<span class="w"> </span>--begin<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>挂起用于避免正常时次在 XB 不存在时提前轮询，以及清理提前运行。suspend 不会终止已经提交的作业；若是已有 suite，应按更新文档使用 replace，而不是重复 load。</p>
+</section>
+<section id="spin-up">
+<h2>执行一次 spin-up<a class="headerlink" href="#spin-up" title="链接到此标题。">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ec<span class="w"> </span>--alter<span class="w"> </span>change<span class="w"> </span>variable<span class="w"> </span>SPINUP_T0<span class="w"> </span><span class="m">2024070100</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">"</span>
+ec<span class="w"> </span>--alter<span class="w"> </span>change<span class="w"> </span>defstatus<span class="w"> </span>queued<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/admin/spinup"</span>
+ec<span class="w"> </span>--requeue<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/admin/spinup"</span>
+ec<span class="w"> </span>--alter<span class="w"> </span>change<span class="w"> </span>defstatus<span class="w"> </span><span class="nb">complete</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/admin/spinup"</span>
+</pre></div>
+</div>
+<p>最后一条在 requeue 后立即执行，不必等 12 小时预报结束；defstatus 影响下一次 begin/requeue。不要省略恢复 complete，也不要用 suite 整体 requeue 代替这一手动链。</p>
+<p>依次检查 copy_dir、GFS/MPS 三任务、create_mcv_namelist、forecast、forecast_monitor、archive_traj 和 spinup_done。模式默认使用 16 节点×64 task 的申请资源和每节点 48 rank，实际耗时以 HPC 作业为准。</p>
+</section>
+<section id="s3">
+<h2>验收首窗并恢复 S3<a class="headerlink" href="#s3" title="链接到此标题。">#</a></h2>
+<p>spinup_done 必须 complete，并确认其日志对 2024063021–2024070103 的 13 槽全部检查非空。在隔离的目标目录中，archive_traj 默认应复制 24 个非零轨迹：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">XB_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$DATABANK_BASE_DIR</span><span class="s2">/XB/2024063021"</span>
+find<span class="w"> </span><span class="s2">"</span><span class="nv">$XB_DIR</span><span class="s2">"</span><span class="w"> </span>-maxdepth<span class="w"> </span><span class="m">1</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">'mcv_input_*.nc'</span><span class="w"> </span>-size<span class="w"> </span>+0c<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</pre></div>
+</div>
+<p>预期计数为 24；首窗 13 槽是其中有效时刻 2024063021–2024070103 的子集。若目录曾有旧文件，不能只用总数验收，必须按 spinup_done 和逐槽清单核查。</p>
+<p>确认首轮观测、ODC、bcor 和归档路径也已就绪后，再恢复正常分支：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ec<span class="w"> </span>--resume<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/prepare"</span>
+ec<span class="w"> </span>--resume<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/main"</span>
+ec<span class="w"> </span>--resume<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/housekeep"</span>
+ec<span class="w"> </span>--resume<span class="w"> </span><span class="s2">"</span><span class="nv">$SUITE</span><span class="s2">/time_triggers/housekeep"</span>
+</pre></div>
+</div>
+<p>恢复清理前再次确认保留期和其他 suite 消费者。正常 S3 通过 check_bckg_xb 读取实际 XB，不依赖 spinup_done 的跨 family trigger；时间释放和资料轮询仍按定义执行。</p>
+</section>
+<section id="id5">
+<h2>失败与后续边界<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>单个任务失败时保留现场，从最早失败步骤及下游恢复；不要直接重跑整个 suite；</p></li>
+<li><p>完整 spin-up 重跑会经 copy_dir 删除时次目录并覆盖 XB，需先停止 S3/S5 消费者；</p></li>
+<li><p>首轮如需 AMV 自产，本教程的最小配置不够，必须另按 <a class="reference internal" href="../guide/data/amv_qc.html"><span class="doc">AMV 自产质检</span></a> 准备首轮 AMV_BCKG_DIR 和拆分输入；</p></li>
+<li><p>首轮 DA 验收还需检查分析场、jo_table、下一轮 XB 和 OMA，不以 spin-up 成功代替；</p></li>
+<li><p>后续正常运行不再执行 S2，更新和恢复见 <a class="reference internal" href="../guide/maintenance/index.html"><span class="doc">6. 运行监控与维护</span></a>。</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="s1_ecflow.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">GMF 冷启动预报（ecFlow）</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../guide/index.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">用户指南</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">目标与前提</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">最小完整配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">生成工作流</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#h2l">准备 h2l 静态底图</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">加载并暂时隔离正常循环</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spin-up">执行一次 spin-up</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#s3">验收首窗并恢复 S3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">失败与后续边界</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, cemc-oper.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    由 <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0创建。
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  使用 <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0构建.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

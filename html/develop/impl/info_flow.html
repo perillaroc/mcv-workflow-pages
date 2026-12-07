@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>信息传递 &#8212; MCV Workflow  文档</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+
+    <script src="../../_static/documentation_options.js?v=1663b99f"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=540d3cec"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'develop/impl/info_flow';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="模板渲染" href="template.html" />
+    <link rel="prev" title="多层脚本结构" href="script_layers.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="网页导航">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MCV Workflow  文档</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="当前页面">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="章节导航">
+  <p class="bd-links__title" role="heading" aria-level="1">章节导航</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../design/index.html">设计</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../design/concept.html">设计思路</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../design/architecture.html">总体架构</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">实现</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="script_layers.html">多层脚本结构</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">信息传递</a></li>
+<li class="toctree-l2"><a class="reference internal" href="template.html">模板渲染</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="hooks/index.html">基于钩子的扩展机制</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="hooks/engine.html">引擎钩子</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hooks/credential.html">敏感信息钩子</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="resources.html">资源管理</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="初始页面">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">开发指南</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">实现</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">信息传递</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="id1">
+<h1>信息传递<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>mcv-workflow 面向用户提供单一的 YAML 配置文件，内部将配置信息分为静态配置和动态配置两类，通过不同的机制传递给任务执行脚本。</p>
+<section id="id2">
+<h2>配置信息分类<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<dl class="simple">
+<dt>静态配置</dt><dd><p>在工作流生成时即可确定的信息，在整个运行期间保持不变，如模式程序路径 (<code class="docutils literal notranslate"><span class="pre">PROGRAM_BASE_DIR</span></code>)、运行目录 (<code class="docutils literal notranslate"><span class="pre">RUN_BASE_DIR</span></code>)、预报时长 (<code class="docutils literal notranslate"><span class="pre">FORECAST_LENGTH</span></code>)、Slurm 参数等。这些信息写入生成的配置脚本 (<code class="docutils literal notranslate"><span class="pre">config.sh</span></code> 或 <code class="docutils literal notranslate"><span class="pre">config.h</span></code>) 中，任务脚本通过 source (shell 运行方式) 或 include (ecFlow 运行方式) 该文件获取。</p>
+</dd>
+<dt>动态配置</dt><dd><p>在运行时才能确定的信息，如起报日期时次 (<code class="docutils literal notranslate"><span class="pre">START_TIME</span></code>)。Shell 运行方式下由 <code class="docutils literal notranslate"><span class="pre">run_workflow.sh</span></code> 接收命令行参数后传递给各任务脚本；ecFlow 运行方式下通过 ecFlow 变量 (如 <code class="docutils literal notranslate"><span class="pre">YMD</span></code>、<code class="docutils literal notranslate"><span class="pre">HH</span></code>) 在节点间传递。</p>
+</dd>
+</dl>
+</section>
+<section id="id3">
+<h2>配置脚本生成<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">config</span> <span class="pre">generate</span></code> 命令根据 <code class="docutils literal notranslate"><span class="pre">workflow_mode</span></code> 生成不同格式的配置脚本：</p>
+<ul class="simple">
+<li><p>Shell 运行方式：生成 <code class="docutils literal notranslate"><span class="pre">config.sh</span></code>，使用 Bash 变量赋值语法</p></li>
+<li><p>ecFlow 运行方式：生成 <code class="docutils literal notranslate"><span class="pre">config.h</span></code>，使用 ecFlow 头文件语法</p></li>
+</ul>
+<p>两种格式包含相同的配置信息，只是语法不同。配置脚本由 Jinja2 模板 <code class="docutils literal notranslate"><span class="pre">config/config.sh.j2</span></code> 渲染生成，模板中根据 <code class="docutils literal notranslate"><span class="pre">config.workflow_mode</span></code> 条件输出对应的语法。</p>
+</section>
+<section id="id4">
+<h2>信息流向<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>用户配置文件经过解析后生成配置类模型对象 (<a class="reference internal" href="../../api/config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.WorkflowConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkflowConfig</span></code></a>)，该对象驱动三个生成命令分别产出静态配置脚本、任务运行脚本和流程控制脚本。运行时，流程控制脚本提供动态参数，任务运行脚本加载静态配置，两者汇合后传递给任务执行脚本。</p>
+<p>下图展示了用户配置文件定义的参数如何最终传递到任务执行脚本。</p>
+<pre  class="mermaid">
+        flowchart TD
+   classDef input fill:#e8f5e9,stroke:#4caf50
+   classDef cli fill:#e3f2fd,stroke:#2196f3
+   classDef generated fill:#fff3e0,stroke:#ff9800
+   classDef copied fill:#f3e5f5,stroke:#9c27b0
+
+   yaml[&quot;用户配置文件&lt;br/&gt;YAML&quot;]:::input
+   config_object[&quot;配置类模型&lt;br/&gt;WorkflowConfig&quot;]:::cli
+   cli_config[&quot;config generate&quot;]:::cli
+   config_script[&quot;静态配置&lt;br/&gt;config.sh / config.h&quot;]:::generated
+   cli_job[&quot;job generate&quot;]:::cli
+   job_scripts[&quot;运行脚本&lt;br/&gt;jobs/\*.sh / jobs/\*.ecf&quot;]:::generated
+   cli_workflow[&quot;workflow generate&quot;]:::cli
+   control_script[&quot;流程控制脚本&lt;br/&gt;run_workflow.sh / {workflow_name}.def&quot;]:::generated
+   execute_script[&quot;执行脚本&lt;br/&gt;scripts/*.sh&quot;]:::copied
+
+   yaml --&gt;|解析| config_object
+   config_object --&gt; cli_config --&gt;|渲染| config_script
+   config_object --&gt; cli_job --&gt;|渲染| job_scripts
+   config_object --&gt; cli_workflow --&gt;|渲染| control_script
+   config_script -.-&gt;|source| job_scripts
+   control_script --&gt;|动态参数/环境变量| execute_script
+   job_scripts --&gt;|环境变量| execute_script
+    </pre></section>
+<section id="id5">
+<h2>信息传递<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<section id="shell">
+<h3>Shell 运行方式<a class="headerlink" href="#shell" title="链接到此标题。">#</a></h3>
+<p>用户创建一个配置文件 (<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>)，提供运行模式试验需要的全部信息。</p>
+<p>生成器根据配置文件生成静态配置脚本 (<code class="docutils literal notranslate"><span class="pre">config.sh</span></code>)，将部分配置信息设为环境变量，例如：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">WORKFLOW_MODE</span></code>：工作流运行方式，<code class="docutils literal notranslate"><span class="pre">shell</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ecflow</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PROJECT_BASE_DIR</span></code>：模式程序目录</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RUN_BASE_DIR</span></code>：运行目录</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OUTPUT_REPO_BASE_DIR</span></code>：生成工作流的输出目录</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FORECAST_LENGTH</span></code>：预报时长，单位小时</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OUTPUT_INTERVAL</span></code>：输出间隔，单位小时</p></li>
+</ul>
+<p>生成器使用配置文件生成任务运行脚本 (如 <code class="docutils literal notranslate"><span class="pre">run_forecast.sh</span></code>)，将部分信息填充到脚本的 SBATCH 头部中，例如：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">workload.project</span></code>：Slurm 资源标识符，在气象超算 CMA-HPC2023 平台中表示试验所属工作任务编号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">workload.default_parallel_queue</span></code>：并行作业默认使用的队列 (Slurm 分区)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">main.forecast.workload.nodes</span></code>：模式积分任务使用的节点数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">main.forecast.workload.ntasks_per_node</span></code>：模式积分任务单个节点申请的 CPU 核心数（申请侧；mpirun 运行侧核数由 <code class="docutils literal notranslate"><span class="pre">main.forecast.run_tasks_per_node</span></code> 表达，平台申请/使用分离）</p></li>
+</ul>
+<p>静态配置脚本和任务运行脚本也都使用了流程控制脚本 (<code class="docutils literal notranslate"><span class="pre">run_workflow.sh</span></code>) 中设置的动态配置参数，例如：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CYCLE_TIME</span></code>：标称时次（时次口径为节点标称制）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">START_TIME</span></code>：真实模式起点，由 <code class="docutils literal notranslate"><span class="pre">config.sh</span></code> 经 <code class="docutils literal notranslate"><span class="pre">utils/cycle_time.sh</span></code> 唯一派生（<code class="docutils literal notranslate"><span class="pre">CYCLE_TIME</span></code> + <code class="docutils literal notranslate"><span class="pre">CYCLE_START_OFFSET</span></code>）</p></li>
+</ul>
+<p>下图展示了一个典型变量从用户配置到最终使用的完整传递链路：</p>
+<pre  class="mermaid">
+        flowchart LR
+   classDef yaml fill:#e8f5e9,stroke:#4caf50
+   classDef static_env fill:#fff3e0,stroke:#ff9800
+   classDef dynamic_env fill:#e3f2fd,stroke:#2196f3
+   classDef filled_str fill:#f3e5f5,stroke:#9c27b0
+
+   subgraph config_file[&quot;config.yaml&quot;]
+      y1[&quot;project_base_dir&quot;]:::yaml
+      y2[&quot;run_base_dir&quot;]:::yaml
+      y2b[&quot;output_repo_base_dir&quot;]:::yaml
+      y3[&quot;workflow_mode&quot;]:::yaml
+      y4[&quot;main.forecast.forecast_length&quot;]:::yaml
+      y5[&quot;main.forecast.output_interval&quot;]:::yaml
+      y6[&quot;workload.project&quot;]:::yaml
+      y7[&quot;workload.default_parallel_queue&quot;]:::yaml
+      y8[&quot;main.forecast.workload.nodes&quot;]:::yaml
+      y9[&quot;main.forecast.workload.ntasks_per_node&quot;]:::yaml
+   end
+
+   subgraph config_script[&quot;config.sh&quot;]
+      s1[&quot;PROJECT_BASE_DIR&quot;]:::static_env
+      s2[&quot;RUN_BASE_DIR&quot;]:::static_env
+      s3[&quot;WORKFLOW_MODE&quot;]:::static_env
+      s4[&quot;FORECAST_LENGTH&quot;]:::static_env
+      s5[&quot;OUTPUT_INTERVAL&quot;]:::static_env
+      s6[&quot;CYCLE_RUN_BASE_DIR&quot;]:::static_env
+   end
+
+   subgraph control_script[&quot;run_workflow.sh&quot;]
+      d1[&quot;CYCLE_TIME&quot;]:::dynamic_env
+      d2[&quot;OUTPUT_REPO_BASE_DIR&quot;]:::static_env
+   end
+
+   subgraph job_script[&quot;run_forecast.sh&quot;]
+      jb1[&quot;#SBATCH --wckey 105-04-01&quot;]:::filled_str
+      jb2[&quot;#SBATCH -p normal&quot;]:::filled_str
+      jb3[&quot;#SBATCH -N 24&quot;]:::filled_str
+      jb4[&quot;#SBATCH --ntasks-per-node 64&quot;]:::filled_str
+      j1[&quot;PROJECT_BASE_DIR&quot;]:::static_env
+      j2[&quot;WORKFLOW_MODE&quot;]:::static_env
+      j3[&quot;FORECAST_LENGTH&quot;]:::static_env
+      j4[&quot;OUTPUT_INTERVAL&quot;]:::static_env
+      j6[&quot;CYCLE_RUN_BASE_DIR&quot;]:::static_env
+      j5[&quot;START_TIME&quot;]:::static_env
+   end
+
+   y1 --&gt;|渲染| s1
+   y2 --&gt;|渲染| s2
+   y3 --&gt;|渲染| s3
+   y4 --&gt;|渲染| s4
+   y5 --&gt;|渲染| s5
+   y6 --&gt;|渲染| jb1
+   y7 --&gt;|渲染| jb2
+   y8 --&gt;|渲染| jb3
+   y9 --&gt;|渲染| jb4
+   d1 -.-&gt;|环境变量| s6
+   y2b --&gt;|渲染| d2
+   s1 --&gt;|source| j1
+   s3 --&gt;|source| j2
+   s4 --&gt;|source| j3
+   s5 --&gt;|source| j4
+   s6 --&gt;|source| j6
+   d1 -.-&gt;|环境变量| j5
+    </pre></section>
+<section id="ecflow">
+<h3>ecFlow 运行方式<a class="headerlink" href="#ecflow" title="链接到此标题。">#</a></h3>
+<p>ecFlow 运行方式下，信息通过 ecFlow 变量机制和头文件 include 机制传递。ecFlow 的变量继承机制使得上层节点设置的变量自动对下层节点可见，避免了重复配置。</p>
+<p>生成器根据配置文件生成静态配置头文件 (<code class="docutils literal notranslate"><span class="pre">config.h</span></code>)，与 Shell 运行方式的 <code class="docutils literal notranslate"><span class="pre">config.sh</span></code> 包含相同的环境变量，只是语法不同：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">WORKFLOW_MODE</span></code>：工作流运行方式</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PROJECT_BASE_DIR</span></code>：模式程序目录</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RUN_BASE_DIR</span></code>：运行目录</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FORECAST_LENGTH</span></code>：预报时长，单位小时</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OUTPUT_INTERVAL</span></code>：输出间隔，单位小时</p></li>
+</ul>
+<p>生成器使用配置文件生成任务运行脚本 (如 <code class="docutils literal notranslate"><span class="pre">run_forecast.ecf</span></code>)，Slurm 参数的填充方式与 Shell 运行方式相同。</p>
+<p>动态配置参数由 ecFlow 工作流定义文件 (<code class="docutils literal notranslate"><span class="pre">.def</span></code>) 和配置头文件 (<code class="docutils literal notranslate"><span class="pre">configure.h</span></code>) 协同提供：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">YMD</span></code>：起报日期，由 ecFlow 工作流的 RepeatDate 类型变量 <code class="docutils literal notranslate"><span class="pre">YMD</span></code> 自动推进</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HH</span></code>：起报时次，由 ecFlow 工作流中每个时次 Family 的 ecFlow 变量设置</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OUTPUT_REPO_BASE</span></code>：生成工作流de 输出目录，由 ecFlow 工作流中 Suite 级别的 ecFlow 变量设置</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CYCLE_TIME</span></code>：标称时次，由 <code class="docutils literal notranslate"><span class="pre">configure.h</span></code> 拼接 <code class="docutils literal notranslate"><span class="pre">${YMD}${HH}</span></code> 生成（零计算）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">START_TIME</span></code>：真实模式起点，由 <code class="docutils literal notranslate"><span class="pre">config.h</span></code> 经 <code class="docutils literal notranslate"><span class="pre">utils/cycle_time.sh</span></code> 唯一派生（<code class="docutils literal notranslate"><span class="pre">CYCLE_TIME</span></code> + <code class="docutils literal notranslate"><span class="pre">CYCLE_START_OFFSET</span></code>，时次口径为节点标称制）</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">configure.h</span></code> 负责将 ecFlow 变量导出为环境变量，并引入 <code class="docutils literal notranslate"><span class="pre">config.h</span></code> 加载静态配置，使得 <code class="docutils literal notranslate"><span class="pre">.ecf</span></code> 脚本中可以同时访问动态参数和静态配置。</p>
+<p>下图展示了 ecFlow 运行方式下变量从各来源汇聚到任务运行脚本的传递链路：</p>
+<pre  class="mermaid">
+        flowchart LR
+   classDef yaml fill:#e8f5e9,stroke:#4caf50
+   classDef config fill:#fff3e0,stroke:#ff9800
+   classDef runtime fill:#e3f2fd,stroke:#2196f3
+   classDef job fill:#f3e5f5,stroke:#9c27b0
+
+   subgraph config_file[&quot;config.yaml&quot;]
+      y1[&quot;project_base_dir&quot;]:::yaml
+      y2[&quot;run_base_dir&quot;]:::yaml
+      y2b[&quot;output_repo_base_dir&quot;]:::yaml
+      y3[&quot;workflow_mode&quot;]:::yaml
+      y4[&quot;main.forecast.forecast_length&quot;]:::yaml
+      y5[&quot;main.forecast.output_interval&quot;]:::yaml
+      y6[&quot;workload.project&quot;]:::yaml
+      y7[&quot;workload.default_parallel_queue&quot;]:::yaml
+      y8[&quot;main.forecast.workload.nodes&quot;]:::yaml
+      y9[&quot;main.forecast.workload.ntasks_per_node&quot;]:::yaml
+   end
+
+   subgraph def_file[&quot;{workflow_name}.def&quot;]
+      df1[&quot;YMD [repeat date]&quot;]:::runtime
+      df2[&quot;HH&quot;]:::runtime
+      df3[&quot;OUTPUT_REPO_BASE&quot;]:::runtime
+   end
+
+   subgraph configure_h[&quot;configure.h&quot;]
+      d1[&quot;OUTPUT_REPO_BASE&quot;]:::runtime
+      d2[&quot;YMD&quot;]:::runtime
+      d3[&quot;HH&quot;]:::runtime
+      d4[&quot;CYCLE_TIME&quot;]:::runtime
+   end
+
+   subgraph config_script[&quot;config.h&quot;]
+      s1[&quot;PROJECT_BASE_DIR&quot;]:::config
+      s2[&quot;RUN_BASE_DIR&quot;]:::config
+      s3[&quot;WORKFLOW_MODE&quot;]:::config
+      s4[&quot;FORECAST_LENGTH&quot;]:::config
+      s5[&quot;OUTPUT_INTERVAL&quot;]:::config
+      s6[&quot;CYCLE_RUN_BASE_DIR&quot;]:::runtime
+   end
+
+   subgraph job_script[&quot;run_forecast.ecf&quot;]
+      eb1[&quot;#SBATCH --wckey {WCKEY}&quot;]:::job
+      eb2[&quot;#SBATCH -p {CLASS}&quot;]:::job
+      eb3[&quot;#SBATCH -N {NODES}&quot;]:::job
+      eb4[&quot;#SBATCH --ntasks-per-node {NTASKS}&quot;]:::job
+      e1[&quot;PROJECT_BASE_DIR&quot;]:::config
+      e2[&quot;WORKFLOW_MODE&quot;]:::config
+      e3[&quot;FORECAST_LENGTH&quot;]:::config
+      e4[&quot;OUTPUT_INTERVAL&quot;]:::config
+      e6[&quot;CYCLE_RUN_BASE_DIR&quot;]:::runtime
+      e5[&quot;START_TIME&quot;]:::runtime
+   end
+
+   y1 --&gt;|渲染| s1
+   y2 --&gt;|渲染| s2
+   y3 --&gt;|渲染| s3
+   y4 --&gt;|渲染| s4
+   y5 --&gt;|渲染| s5
+   y6 --&gt;|渲染| eb1
+   y7 --&gt;|渲染| eb2
+   y8 --&gt;|渲染| eb3
+   y9 --&gt;|渲染| eb4
+   y2b --&gt;|渲染| df3
+   df1 -.-&gt;|变量替换| d2
+   df2 -.-&gt;|变量替换| d3
+   df3 -.-&gt;|变量替换| d1
+   d2 -.-&gt;|引用| d4
+   d3 -.-&gt;|引用| d4
+   d4 -.-&gt;|环境变量| s6
+   s1 --&gt;|include| e1
+   s3 --&gt;|include| e2
+   s4 --&gt;|include| e3
+   s5 --&gt;|include| e4
+   s6 --&gt;|include| e6
+   d4 -.-&gt;|环境变量| e5
+    </pre><div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>ecFlow 运行方式下，配置通道变量以 <code class="docutils literal notranslate"><span class="pre">%VAR%</span></code> 形式写入 <code class="docutils literal notranslate"><span class="pre">config.h</span></code>，引用 Suite 级同名 ecFlow 变量的取值（<code class="docutils literal notranslate"><span class="pre">config_channel_variables()</span></code> 为单一来源，同时驱动 <code class="docutils literal notranslate"><span class="pre">config.h</span></code> 模板与 Suite <code class="docutils literal notranslate"><span class="pre">edit</span></code> 行），运维 alter Suite 变量即生效，无需重新生成。</p>
+</div>
+</section>
+</section>
+<section id="id6">
+<h2>配置类数据结构<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p>用户配置文件 (YAML) 加载后映射为 <a class="reference internal" href="../../api/config.html#mcv_workflow.config.WorkflowConfig" title="mcv_workflow.config.WorkflowConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkflowConfig</span></code></a> 对象，该对象是整个生成过程的数据源。其内部由多个嵌套子类组成，YAML 文件的层级结构与配置类层级一一对应。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WorkflowConfig (BaseWorkflowConfig)
+├── scenario: ScenarioConfig
+├── cycle_timing: CycleTimingConfig
+├── environment: EnvironmentConfig
+│   └── libraries: LibrariesConfig
+├── inputs: InputsConfig
+├── databank: DatabankConfig
+├── prepare: PrepareConfig
+│   ├── bckg_check / obs_check
+│   ├── mps: MpsConfig
+│   └── amv_qc: AmvQcConfig
+├── main: MainConfig
+│   ├── model: ModelConfig
+│   ├── forecast: ForecastConfig
+│   └── da: DaConfig
+│       ├── outer: DaOuterConfig
+│       ├── inner: DaInnerConfig
+│       ├── observations: DaObservationsConfig
+│       └── autobc: AutoBcConfig
+├── post: PostConfig
+│   ├── data: DataConfig
+│   │   └── data_finder: DataFinderConfig
+│   └── graph: GraphConfig
+├── archive: ArchiveConfig
+└── admin: AdminConfig
+    └── spinup: SpinupConfig
+</pre></div>
+</div>
+<p>通用路径、工作流模式、<code class="docutils literal notranslate"><span class="pre">workload</span></code>、<code class="docutils literal notranslate"><span class="pre">scheduling</span></code>、<code class="docutils literal notranslate"><span class="pre">cycles</span></code> 和 <code class="docutils literal notranslate"><span class="pre">housekeep</span></code> 由 <code class="docutils literal notranslate"><span class="pre">BaseWorkflowConfig</span></code> 提供。阶段开关仍位于顶层。</p>
+<p><code class="docutils literal notranslate"><span class="pre">workload</span></code> 字段使用判别联合类型，根据 <code class="docutils literal notranslate"><span class="pre">workload_type</span></code> 的值自动选择 <code class="docutils literal notranslate"><span class="pre">SlurmWorkload</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ShellWorkload</span></code>。定义文件模式使用 <code class="docutils literal notranslate"><span class="pre">scheduling</span></code>、<code class="docutils literal notranslate"><span class="pre">cycles</span></code> 和 <code class="docutils literal notranslate"><span class="pre">housekeep</span></code>。启用归档时，各模式均需设置 <code class="docutils literal notranslate"><span class="pre">archive.hpc_archive_base_dir</span></code>。</p>
+<p>场景字段（<code class="docutils literal notranslate"><span class="pre">scenario.subsystem</span></code> / <code class="docutils literal notranslate"><span class="pre">scenario.initial_source</span></code> / <code class="docutils literal notranslate"><span class="pre">scenario.enable_da</span></code>）驱动场景默认值矩阵，未显式设置的字段按场景填入默认值（如 GDA 场景 <code class="docutils literal notranslate"><span class="pre">cycle_timing.start_offset_hours=-3</span></code>、<code class="docutils literal notranslate"><span class="pre">main.forecast.forecast_length=12</span></code>），详见 <a class="reference internal" href="../../guide/scenarios/index.html"><span class="doc">3. 运行场景</span></a>。</p>
+<p>除输入字段外，<code class="docutils literal notranslate"><span class="pre">WorkflowConfig</span></code> 还提供一组派生量（computed fields），供模板与流程构建使用，如 <code class="docutils literal notranslate"><span class="pre">nslot</span></code> （窗内槽数）、<code class="docutils literal notranslate"><span class="pre">slot_labels</span></code>、<code class="docutils literal notranslate"><span class="pre">max_step</span></code> / <code class="docutils literal notranslate"><span class="pre">max_step_da_h</span></code> / <code class="docutils literal notranslate"><span class="pre">max_step_da_l</span></code> （积分数）、<code class="docutils literal notranslate"><span class="pre">dumpstep</span></code>、<code class="docutils literal notranslate"><span class="pre">dump_model</span></code> / <code class="docutils literal notranslate"><span class="pre">dump_post</span></code> （逐有效时刻输出列表）等。</p>
+<p>主要字段说明：</p>
+<p>目录配置</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">project_base_dir</span></code>：程序基础目录，存放模式程序、静态数据等文件</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_base_dir</span></code>：运行基础目录，存放拷贝的模式程序、模式生成的中间数据和模式输出结果</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">workflow_repo_base_dir</span></code>：资源文件目录，包括脚本和模板。默认使用 mcv-workflow 项目 resources 目录</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">output_repo_base_dir</span></code>：生成工作流的输出目录。如果未设置，需要在命令行中设置相应参数</p></li>
+</ul>
+<p>流程控制开关</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">enable_prepare</span></code>：是否启用数据准备模块（原 obs 组件）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enable_main</span></code>：是否启用主预报模块</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enable_post</span></code>：是否启用后处理模块</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enable_upload</span></code>：是否启用上传模块</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enable_storage</span></code>：是否启用二级存储模块</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enable_archive</span></code>：是否启用归档模块</p></li>
+</ul>
+<p>工作流基本属性</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">workflow_name</span></code>：工作流名称</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">workflow_mode</span></code>：工作流运行方式，支持 <code class="docutils literal notranslate"><span class="pre">&quot;shell&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;ecflow&quot;</span></code> 和 <code class="docutils literal notranslate"><span class="pre">&quot;takler&quot;</span></code> （实验性）</p></li>
+</ul>
+<p>场景配置（详见 <a class="reference internal" href="../../guide/scenarios/index.html"><span class="doc">3. 运行场景</span></a>）</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scenario.subsystem</span></code>：子系统，<code class="docutils literal notranslate"><span class="pre">&quot;gda&quot;</span></code> （循环同化）或 <code class="docutils literal notranslate"><span class="pre">&quot;gmf&quot;</span></code> （预报）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scenario.initial_source</span></code>：初始场来源，<code class="docutils literal notranslate"><span class="pre">&quot;ncep_gfs&quot;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;gda&quot;</span></code> （仅 GMF 可配）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scenario.enable_da</span></code>：是否启用资料同化（GDA 恒为 <code class="docutils literal notranslate"><span class="pre">true</span></code>）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cycle_timing.start_offset_hours</span></code>：标称时次到真实模式起点的偏移小时数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">main.da.slot_incr</span></code> / <code class="docutils literal notranslate"><span class="pre">cycle_timing.interval_hours</span></code>：槽间隔（分钟）/ 同化窗长度（小时）</p></li>
+</ul>
+<p>数据区位配置（详见 <a class="reference internal" href="../../guide/data/index.html"><span class="doc">4. 输入资料与数据管理</span></a>）</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">databank.base_dir</span></code>：DATABANK 接力区根目录（GDA 及 GMF 暖启动必填）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inputs.observations.conv.base_dir</span></code> / <code class="docutils literal notranslate"><span class="pre">inputs.observations.sat.base_dir</span></code> / <code class="docutils literal notranslate"><span class="pre">inputs.observations.gnssro.base_dir</span></code>：常规/卫星/gnssro 观测源根目录（cemc_dat 实时源或回退归档；<code class="docutils literal notranslate"><span class="pre">scenario.enable_da=True</span></code> 必填 conv，卫星/gnssro 随各自开关必填）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">archive.hpc_archive_base_dir</span></code> 指定分析场、模式输出和 GRIB2 的统一归档根</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inputs.ncep_gfs.base_dir</span></code>：NCEP GFS 数据源根目录</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">environment.libraries.nceplibs_dir</span></code>：NCEPLIBS 库根目录（站点相关，<code class="docutils literal notranslate"><span class="pre">enable_main=True</span></code> 时必填）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">environment.libraries.odc_dir</span></code>：ODC 库根目录（站点相关，<code class="docutils literal notranslate"><span class="pre">scenario.enable_da=True</span></code> 时必填）</p></li>
+</ul>
+<p>基本运行配置</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">workload</span></code>：作业调度配置，支持 Slurm 或 Shell</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scheduling</span></code>：时间调度配置，仅在 ecFlow 运行方式中有效</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cycles</span></code>：起报时次配置，仅在 ecFlow 运行方式中有效</p></li>
+</ul>
+<p>模块配置</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">main</span></code>：主流程配置（预报 <code class="docutils literal notranslate"><span class="pre">forecast</span></code>、模式参数 <code class="docutils literal notranslate"><span class="pre">model</span></code>、资料同化 <code class="docutils literal notranslate"><span class="pre">da</span></code>）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">post.data</span></code> 提供数据查找、资源和产品类型前缀</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">admin.spinup</span></code>：GDA 冷启动链时间常量配置（仅 GDA 使用，详见 <a class="reference internal" href="../../guide/scenarios/s2_spinup.html"><span class="doc">S2：GDA 首次 spin-up</span></a>）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prepare.bckg_check</span></code> / <code class="docutils literal notranslate"><span class="pre">prepare.obs_check</span></code>：数据检查轮询参数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">archive</span></code>：归档模块配置</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">housekeep</span></code>：清理模块配置，仅在 ecFlow 运行方式中有效</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="script_layers.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">多层脚本结构</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="template.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">模板渲染</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">配置信息分类</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">配置脚本生成</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">信息流向</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">信息传递</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shell">Shell 运行方式</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ecflow">ecFlow 运行方式</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">配置类数据结构</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, cemc-oper.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    由 <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0创建。
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  使用 <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0构建.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>安装与环境准备 &#8212; MCV Workflow  文档</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+
+    <script src="../_static/documentation_options.js?v=1663b99f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/installation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="GMF 冷启动预报（Shell）" href="s1_shell.html" />
+    <link rel="prev" title="快速开始" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="网页导航">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MCV Workflow  文档</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="当前页面">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="章节导航">
+  <p class="bd-links__title" role="heading" aria-level="1">章节导航</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">安装与环境准备</a></li>
+<li class="toctree-l1"><a class="reference internal" href="s1_shell.html">GMF 冷启动预报（Shell）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="s1_ecflow.html">GMF 冷启动预报（ecFlow）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gda_first_start.html">GDA 首次启动与首轮循环</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="初始页面">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">快速开始</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">安装与环境准备</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="id1">
+<h1>安装与环境准备<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<section id="id2">
+<h2>依赖<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>mcv-workflow 需要 <strong>Python 3.10 或更高版本</strong>，主要 Python 依赖包括：</p>
+<ul class="simple">
+<li><p>takflow 0.3.0 或配套的新版本（提供标准应用构建、公共头尾及 Bash 运行辅助）</p></li>
+<li><p>click &gt;= 8.0</p></li>
+<li><p>pyyaml &gt;= 6.0</p></li>
+<li><p>pydantic &gt;= 2.0</p></li>
+<li><p>jinja2</p></li>
+</ul>
+<p>生成器、调度器和模式程序是三组不同的环境：</p>
+<ul class="simple">
+<li><p><strong>生成器环境</strong>：安装 mcv-workflow、takflow 及其 Python 依赖，用于执行各生成命令。</p></li>
+<li><p><strong>流程调度与作业提交环境</strong>：ecFlow 运行方式需要可用的 ecFlow 服务端和客户端；takler 运行方式需要 takler 相关组件。使用默认的 orvix 提交载体时，还需要将 orvix 放入 <code class="docutils literal notranslate"><span class="pre">PATH</span></code>。</p></li>
+<li><p><strong>模式运行环境</strong>：MPS、MCV、资料同化和后处理程序及其模块、运行库，按目标站点部署。</p></li>
+</ul>
+<p>仅生成 ecFlow <code class="docutils literal notranslate"><span class="pre">.def</span></code> 文件不需要原生 Python <code class="docutils literal notranslate"><span class="pre">ecflow</span></code> 包；将定义加载到服务端并运行工作流时才需要 ecFlow 环境。Shell 运行方式本身不依赖 ecFlow，但其作业仍可按配置提交到 Slurm，而不一定直接在登录节点运行。</p>
+</section>
+<section id="id3">
+<h2>源码安装与部署目录<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>部署时不需要保留开发工作区的目录层级。将相互配套的 takflow 和 mcv-workflow 源码分别放入 <code class="docutils literal notranslate"><span class="pre">workflow/lib/</span></code>，并在独立的 <code class="docutils literal notranslate"><span class="pre">workflow/deploy/</span></code> 中管理 Python 环境和用户配置。推荐布局如下:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/path/to/
+├── workflow/
+│   ├── build/                  # 生成结果；初始可以为空目录
+│   ├── lib/                    # 生成器源码
+│   │   ├── takflow/
+│   │   └── mcv-workflow/
+│   └── deploy/                 # 部署环境、配置和构建报告
+│       └── config.yaml
+└── program/                    # 模式程序及静态数据的部署根目录
+    ├── DATA/
+    ├── MCV/
+    ├── MPS/
+    ├── MCV_PDA/                # 启用资料同化时需要
+    └── SHARE/
+</pre></div>
+</div>
+<p>三个位置的职责不要混用：修改 <code class="docutils literal notranslate"><span class="pre">lib/</span></code> 中的源码，编辑 <code class="docutils literal notranslate"><span class="pre">deploy/config.yaml</span></code>，从 <code class="docutils literal notranslate"><span class="pre">build/</span></code> 读取生成结果。<code class="docutils literal notranslate"><span class="pre">program/</span></code> 不属于 Python 安装环境，由配置项 <code class="docutils literal notranslate"><span class="pre">project_base_dir</span></code> 指向；其完整内容见下文“模式程序与静态数据”。</p>
+<section id="uv">
+<h3>使用 uv（推荐）<a class="headerlink" href="#uv" title="链接到此标题。">#</a></h3>
+<p>安装 <a class="reference external" href="https://docs.astral.sh/uv/">uv</a> 后，在 <code class="docutils literal notranslate"><span class="pre">deploy/</span></code> 中创建虚拟环境，并同时安装两个本地源码项目：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/workflow/deploy
+uv<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>../lib/takflow<span class="w"> </span>-e<span class="w"> </span>../lib/mcv-workflow
+uv<span class="w"> </span>pip<span class="w"> </span>check
+mcv-workflow<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>这里必须使用两个 <code class="docutils literal notranslate"><span class="pre">../lib/...</span></code> 本地路径，确保 mcv-workflow 的 takflow 依赖来自配套源码，而不是从包索引另行解析。可编辑安装会直接使用 <code class="docutils literal notranslate"><span class="pre">lib/</span></code> 中的源码，安装后不要移动或删除这两个目录；后续执行生成命令前，先激活 <code class="docutils literal notranslate"><span class="pre">deploy/.venv</span></code>。</p>
+</section>
+<section id="pip">
+<h3>使用 pip<a class="headerlink" href="#pip" title="链接到此标题。">#</a></h3>
+<p>也可以使用标准 <code class="docutils literal notranslate"><span class="pre">venv</span></code> 和 pip。已有 conda 环境时，可改为激活该环境并跳过前两行：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/workflow/deploy
+python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>../lib/takflow<span class="w"> </span>-e<span class="w"> </span>../lib/mcv-workflow
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>check
+mcv-workflow<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>MCV 声明的框架下限为 <code class="docutils literal notranslate"><span class="pre">takflow&gt;=0.3.0</span></code>。正式发布前，可使用工作区套件同步本批候选源码，或安装配套候选 wheel。使用 wheel 部署时，在两个仓库分别运行 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">build</span></code>，从本次源码分发包构建 wheel，再将配套的两个 wheel 一起安装。这样公共头尾及 Bash 辅助由 takflow 提供，之前构建目录里遗留的文件不会进入新的 MCV wheel。</p>
+</section>
+<section id="id5">
+<h3>配置和生成路径<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h3>
+<p>在 <code class="docutils literal notranslate"><span class="pre">deploy/config.yaml</span></code> 中，将程序目录指向 <code class="docutils literal notranslate"><span class="pre">program/</span></code>，将输出目录指向 <code class="docutils literal notranslate"><span class="pre">workflow/build/</span></code> 下的独立子目录。例如:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">project_base_dir</span><span class="p">:</span> <span class="s2">"/path/to/program"</span>
+<span class="n">run_base_dir</span><span class="p">:</span> <span class="s2">"/path/to/run/mcv"</span>
+<span class="n">output_repo_base_dir</span><span class="p">:</span> <span class="s2">"../build/mcv"</span>
+</pre></div>
+</div>
+<p>YAML 中的相对输出路径以配置文件所在目录为基准，因此这里的 <code class="docutils literal notranslate"><span class="pre">../build/mcv</span></code> 会解析为 <code class="docutils literal notranslate"><span class="pre">/path/to/workflow/build/mcv</span></code>，不会写入源码目录或 <code class="docutils literal notranslate"><span class="pre">deploy/build/</span></code>。模式运行目录 <code class="docutils literal notranslate"><span class="pre">run_base_dir</span></code> 与生成目录保持独立。</p>
+<p>补齐目标场景所需的其余配置后，在部署目录执行完整构建：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/workflow/deploy
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+mcv-workflow<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span>build<span class="w"> </span>--config-file<span class="w"> </span>config.yaml<span class="w"> </span>&gt;<span class="w"> </span>build-report.json
+</pre></div>
+</div>
+<p>生成结果位于 <code class="docutils literal notranslate"><span class="pre">/path/to/workflow/build/mcv/</span></code>，构建报告保留在 <code class="docutils literal notranslate"><span class="pre">deploy/</span></code>。完整的可运行配置和运行步骤见 <a class="reference internal" href="s1_shell.html"><span class="doc">GMF 冷启动预报（Shell）</span></a> 与 <a class="reference internal" href="s1_ecflow.html"><span class="doc">GMF 冷启动预报（ecFlow）</span></a>。</p>
+</section>
+</section>
+<section id="hpc">
+<h2>HPC 环境<a class="headerlink" href="#hpc" title="链接到此标题。">#</a></h2>
+<section id="cma-hpc2023-sc1">
+<h3>CMA-HPC2023-SC1（当前主要测试环境）<a class="headerlink" href="#cma-hpc2023-sc1" title="链接到此标题。">#</a></h3>
+<p>当前 mcv-workflow 主要在 CMA-HPC2023-SC1 上测试。生成器仍按上述 <code class="docutils literal notranslate"><span class="pre">workflow/</span></code> 布局安装，不依赖开发工作区的 <code class="docutils literal notranslate"><span class="pre">load_env.sh</span></code>。使用前文创建的虚拟环境时，在生成前激活它；使用站点 conda 环境时，改为激活对应环境：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/workflow/deploy
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</pre></div>
+</div>
+<p>ecFlow 运行方式还需要加载站点提供的 ecFlow 环境，例如当前测试说明使用：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>load<span class="w"> </span>ecflow/5.9.0/gnu
+</pre></div>
+</div>
+<p>Shell 运行方式不需要加载该模块。实际提交前还应确认 orvix、调度器客户端以及模式程序所需模块可用。</p>
+<p>Slurm 的 <code class="docutils literal notranslate"><span class="pre">workload.project</span></code>、<code class="docutils literal notranslate"><span class="pre">workload.application</span></code>、队列、ecFlow 主机和端口均属于站点或账户配置。不要直接照搬其他账户或其他分区的资源标识。当前主要在 SC1 测试也不表示所有场景和功能均已完成 HPC 实跑，具体验证范围以各场景和专题说明为准。</p>
+</section>
+<section id="cma-hpc2023-sc3">
+<h3>CMA-HPC2023-SC3 旧预安装环境<a class="headerlink" href="#cma-hpc2023-sc3" title="链接到此标题。">#</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>以下环境对应之前版本的部署，仅保留供历史环境核对。它不作为当前 v2026.10 文档示例的推荐环境，也不能据此认定其中已经包含当前配置层级和全部功能。请优先安装上述配套源码；确需使用时，先核对实际包版本和源码位置。</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MODULEPATH</span><span class="o">=</span>/path/to/site/modules:<span class="nv">$MODULEPATH</span>
+module<span class="w"> </span>load<span class="w"> </span>python/site-version
+conda<span class="w"> </span>activate<span class="w"> </span>py313-workflow
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>/path/to/mcv-workflow/src:<span class="si">${</span><span class="nv">PYTHONPATH</span><span class="si">}</span>
+</pre></div>
+</div>
+<p>该旧环境使用 Miniforge 安装 ecFlow 软件包，使用时不要再加载另一套系统 ecFlow Python 环境，以免发生导入冲突。</p>
+</section>
+</section>
+<section id="id6">
+<h2>模式程序与静态数据<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>mcv-workflow 当前不包含模式系统的编译脚本和编译流程，需要手动编译和部署模式程序。</p>
+</div>
+<p>mcv-workflow 通过配置项 <code class="docutils literal notranslate"><span class="pre">project_base_dir</span></code> 指定模式程序目录。上述布局中该目录是与 <code class="docutils literal notranslate"><span class="pre">workflow/</span></code> 平级的 <code class="docutils literal notranslate"><span class="pre">/path/to/program</span></code>，需要包含以下结构：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>program/                       # project_base_dir: "/path/to/program"
+├── DATA/                        # 后处理程序及数据
+│   ├── bin/                     # 后处理可执行程序
+│   ├── condat/                  # 后处理配置数据
+│   └── script/                  # 后处理脚本
+├── MCV/                         # MCV 模式主程序
+│   └── bin/
+│       └── PMCV                 # MCV 模式可执行文件
+├── MPS/                         # MPS 前处理程序
+│   └── bin/
+│       └── MPS                  # MPS 可执行文件
+├── MCV_PDA/                     # [scenario.enable_da=True 时必须] 资料同化程序
+│   └── bin/
+│       └── RUN/                 # DA 运行骨架（copy_dir 拷为时次目录 DA/RUN）
+│           ├── MCVDA_Outerloop.exe   # 4DVar 外循环（逐槽）
+│           ├── MCVDA_Innerloop.exe   # 低分内循环极小化
+│           ├── MCVDA_Interp.exe      # 高低分插值（h2l / l2h）
+│           ├── MCVDA_Xb_plus_Dxa.exe # 高分分析场合成
+│           ├── CCPL_dir/             # 耦合器配置（env_run.xml 等）
+│           └── run/atm/MCV/data/     # 数据层（fix 静态数据、link_clim.sh、
+│                                     #   make_input_nml.sh、input/ 观测位）
+└── SHARE/                       # 共享数据
+    ├── FIX_DATA/                # 模式与 MPS 静态数据
+    │   ├── source_data/         # 源数据
+    │   └── v16.1.5/             # 版本化静态数据
+    └── DATABANK_STATIC/         # [启用 DA 且需要 h2l 插值时必须]
+        └── XB/
+            └── mcv_input_res${DA_L_RES}.nc
+</pre></div>
+</div>
+<p>各目录说明：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>目录</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DATA</span></code></p></td>
+<td><p>后处理子系统，包含后处理可执行程序（<code class="docutils literal notranslate"><span class="pre">bin/</span></code>）、配置数据（<code class="docutils literal notranslate"><span class="pre">condat/</span></code>）和处理脚本（<code class="docutils literal notranslate"><span class="pre">script/</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MCV</span></code></p></td>
+<td><p>MCV 模式主程序；部署运行骨架中还包含实际模式积分程序和配套数据</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MPS</span></code></p></td>
+<td><p>MPS 前处理程序，包含运行骨架以及初值生成所需程序</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MCV_PDA</span></code></p></td>
+<td><p>资料同化程序（<code class="docutils literal notranslate"><span class="pre">scenario.enable_da=True</span></code> 时必须）。<code class="docutils literal notranslate"><span class="pre">bin/RUN</span></code> 为 DA 运行骨架，
+内含 MCVDA 系列可执行程序、耦合器配置（<code class="docutils literal notranslate"><span class="pre">CCPL_dir/</span></code>）和数据层
+（<code class="docutils literal notranslate"><span class="pre">run/atm/MCV/data/</span></code>）；生成流程的 <code class="docutils literal notranslate"><span class="pre">copy_dir</span></code> 任务将其拷为时次运行
+目录的 <code class="docutils literal notranslate"><span class="pre">DA/RUN</span></code>，<code class="docutils literal notranslate"><span class="pre">da/prepare</span></code> 任务再按槽派生 <code class="docutils literal notranslate"><span class="pre">RUN_outertimeN</span></code>。
+DA 可执行程序运行期还依赖 ODC 库（配置项 <code class="docutils literal notranslate"><span class="pre">environment.libraries.odc_dir</span></code>）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SHARE/FIX_DATA</span></code></p></td>
+<td><p>模式和 MPS 使用的共享静态数据</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SHARE/DATABANK_STATIC/XB</span></code></p></td>
+<td><p>DA 高分辨率到低分辨率插值使用的静态底图源目录；见下节</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="databank">
+<h3>DATABANK 静态底图<a class="headerlink" href="#databank" title="链接到此标题。">#</a></h3>
+<p>启用 DA 且内循环网格比外循环粗、需要 h2l 插值时，部署人员还必须准备:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>${PROJECT_BASE_DIR}/SHARE/DATABANK_STATIC/XB/mcv_input_res${DA_L_RES}.nc
+</pre></div>
+</div>
+<p>其中 <code class="docutils literal notranslate"><span class="pre">DA_L_RES</span></code> 来自 <code class="docutils literal notranslate"><span class="pre">main.da.inner.grid.dx</span></code>。例如内循环 <code class="docutils literal notranslate"><span class="pre">dx:</span> <span class="pre">1.0</span></code> 时，文件名为 <code class="docutils literal notranslate"><span class="pre">mcv_input_res1.0.nc</span></code>。派生量 <code class="docutils literal notranslate"><span class="pre">DA_L_DX=2.0</span></code> 是模式单元尺寸，不能用作文件名后缀。</p>
+<p>该文件是部署输入，不由 mcv-workflow 下载、生成或自动搜索。手动任务 <code class="docutils literal notranslate"><span class="pre">admin/databank/prepare_static</span></code> 将其发布为:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>${DATABANK_BASE_DIR}/XB/mcv_input_res${DA_L_RES}.nc
+</pre></div>
+</div>
+<p>正常业务循环和 Shell <code class="docutils literal notranslate"><span class="pre">run_workflow.sh</span></code> 不会自动执行这次静态准备。源文件适用版本、分辨率、手动发布步骤及重跑规则见 <a class="reference internal" href="../guide/data/static_databank.html"><span class="doc">DATABANK 静态底图准备</span></a>。</p>
+<p>编译和部署完成后，在配置文件中将 <code class="docutils literal notranslate"><span class="pre">project_base_dir</span></code> 指向上述程序根目录，并按场景继续准备 NCEP GFS、观测、DATABANK 和依赖库路径。</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">快速开始</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="s1_shell.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">GMF 冷启动预报（Shell）</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">依赖</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">源码安装与部署目录</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uv">使用 uv（推荐）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pip">使用 pip</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">配置和生成路径</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpc">HPC 环境</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cma-hpc2023-sc1">CMA-HPC2023-SC1（当前主要测试环境）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cma-hpc2023-sc3">CMA-HPC2023-SC3 旧预安装环境</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">模式程序与静态数据</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#databank">DATABANK 静态底图</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, cemc-oper.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    由 <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0创建。
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  使用 <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0构建.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

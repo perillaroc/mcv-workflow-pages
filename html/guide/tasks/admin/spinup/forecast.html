@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>spin-up 预报、监控与首窗发布 &#8212; MCV Workflow  文档</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+
+    <script src="../../../../_static/documentation_options.js?v=1663b99f"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/translations.js?v=540d3cec"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guide/tasks/admin/spinup/forecast';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="索引" href="../../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../../search.html" />
+    <link rel="next" title="time_triggers：时间触发" href="../../time_triggers.html" />
+    <link rel="prev" title="spin-up 背景与 MPS 初值生成" href="background.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="网页导航">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MCV Workflow  文档</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="当前页面">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="章节导航">
+  <p class="bd-links__title" role="heading" aria-level="1">章节导航</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../overview/index.html">1. MCV 系统概述</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview/components.html">MCV 系统的组成与作用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview/subsystems.html">GDA、GMF 与运行场景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview/time.html">时次、同化窗与预报时效</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview/data.html">数据区位与数据流转</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../overview/runtime.html">生成过程、运行方式与职责边界</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">2. 运行流程与任务详解</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">admin：管理与一次性任务</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../toggles.html">admin/toggles：上传与归档事件面板</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../databank_static.html">admin/databank/prepare_static：静态底图发布</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="index.html">admin/spinup：GDA 一次性冷启动链</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="background.html">spin-up 背景与 MPS 初值生成</a></li>
+<li class="toctree-l4 current active"><a aria-current="page" class="current reference internal" href="#">spin-up 预报、监控与首窗发布</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../time_triggers.html">time_triggers：时间触发</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../prepare/index.html">prepare：运行准备与资料预处理</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../prepare/copy_dir.html">prepare/{cycle}/copy_dir：建立时次运行目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../prepare/background_coldstart.html">S1 冷启动背景：GFS 与 MPS 链</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../prepare/background_relay.html">接力背景检查：XB 与 GDA 分析场</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../prepare/observations/index.html">prepare/obs：观测引入与公共契约</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../prepare/observations/airep.html">get_conv_airep：引入 AIREP 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../prepare/observations/amv.html">get_conv_amv：引入外部或自产 AMV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../prepare/observations/synop.html">get_conv_synop：引入 SYNOP 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../prepare/observations/temp.html">get_conv_temp：引入 TEMP 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../prepare/observations/ships.html">get_conv_ships：引入 SHIPS 预留资料</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../prepare/observations/satob.html">get_conv_satob：引入额外 SATOB 资料</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../prepare/observations/satellite.html">get_sat_obs：引入卫星观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../prepare/observations/gnssro.html">get_gnssro_obs：引入 GNSSRO 观测</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../prepare/observations/amv_qc.html">amv_qc：AMV 自产质检与发布</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../prepare/completion.html">prepare 完成标志与日期推进</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../da/index.html">main/da：资料同化与 OMA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../da/prepare.html">da/prepare：DA 输入、槽目录与配置准备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../da/outer.html">da/outer/slots/{slot}：逐槽外循环</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../da/autobc.html">da/autobc：自动偏差订正占位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../da/interp_h2l.html">da/interp_h2l：准备低分内循环输入</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../da/inner.html">da/inner：低分内循环极小化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../da/interp_l2h.html">da/interp_l2h：合成并发布高分分析场</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../da/backup.html">da/backup：收集 DA 产物并形成预报就绪点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../da/archive_analysis.html">da/archive_analysis：高分分析场长期归档</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../da/oma_prepare.html">da/oma/prepare：准备 OMA 槽背景与 AMO 配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../da/oma_outer.html">da/oma/outer/slots/{slot}：逐槽 OMA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../fcst/index.html">main/fcst：模式积分与产品交接</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fcst/create_mcv_namelist.html">fcst/create_mcv_namelist：准备模式积分输入</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fcst/forecast.html">fcst/forecast：运行 MCV 模式积分</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fcst/forecast_monitor.html">fcst/forecast_monitor：逐时效检查与放行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fcst/archive_traj.html">fcst/archive_traj：发布下一轮 GDA 槽背景</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fcst/archive_bin.html">fcst/archive_bin：逐时效归档模式产品</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fcst/completion.html">main 完成标志与日期推进</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../post/index.html">post/data：数据后处理与 GRIB2 交接</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../post/initial.html">post/data/initial：查找模式输入并发布时效事件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../post/prepare_post.html">post/data/prepare_post：重建单时效工作目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../post/do_post.html">post/data/do_post：运行单时效后处理程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../post/grib2_orig.html">post/data/grib2_orig：收集单时效 GRIB2 产品</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../post/archive_grib2_orig.html">post/data/archive_grib2_orig：归档 GRIB2 产品</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../post/completion.html">post 完成标志与日期推进</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../housekeep/index.html">housekeep 清理任务</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../housekeep/clear_run_dir.html">housekeep/clear_run_dir：清理过期时次运行目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../housekeep/clear_databank.html">housekeep/clear_databank：滚动清理接力数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../housekeep/clear_archive.html">clear_archive 归档清理</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../scenarios/index.html">3. 运行场景</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../scenarios/s1_gmf_cold.html">S1：GMF 冷启动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../scenarios/s2_spinup.html">S2：GDA 首次 spin-up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../scenarios/s3_gda_cycling.html">S3：GDA 循环同化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../scenarios/s4_gmf_reforecast.html">S4：GMF 后报</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../scenarios/s5_gmf_warm_da.html">S5：GMF 业务暖启动</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../data/index.html">4. 输入资料与数据管理</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/external_inputs.html">外部输入资料</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../data/static.html">静态数据</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../data/static_databank.html">DATABANK 静态底图准备</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/run_dir.html">时次运行目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/databank.html">DATABANK 接力区</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/observations.html">观测资料与就绪策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/amv_qc.html">AMV 自产质检</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/archive.html">长期归档</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/retention.html">数据保留与清理策略</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../runtime/index.html">5. 生成、部署与运行</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../runtime/generation.html">标准构建与生成目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../runtime/shell.html">Shell 运行方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../runtime/ecflow.html">ecFlow 运行方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../runtime/takler.html">takler 运行方式（实验性）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../runtime/resources.html">作业资源与 orvix 提交</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../maintenance/index.html">6. 运行监控与维护</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../maintenance/monitoring.html">状态、日志与成功判据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../maintenance/rerun.html">单任务和单时次重跑</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../maintenance/late_data.html">数据迟到、超时与恢复</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../maintenance/updates.html">修改配置与更新工作流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../maintenance/history.html">清理后的历史试验复跑</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/index.html">7. 参考手册</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/cli.html">命令行工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/config.html">配置文件说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/tasks.html">任务索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/paths.html">目录与文件索引</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="初始页面">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">用户指南</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">2. 运行流程与任务详解</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">admin：管理与一次性任务</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">admin/spinup：GDA 一次性冷启动链</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">spin-up 预报、监控与首窗发布</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="spin-up">
+<h1>spin-up 预报、监控与首窗发布<a class="headerlink" href="#spin-up" title="链接到此标题。">#</a></h1>
+<p>本页覆盖 <code class="docutils literal notranslate"><span class="pre">admin/spinup/fcst</span></code> 和 <code class="docutils literal notranslate"><span class="pre">spinup_done</span></code>。共同的手动放行、时间公式和共享 XB 边界见 <a class="reference internal" href="index.html"><span class="doc">admin/spinup：GDA 一次性冷启动链</span></a>；MPS 初值生成见 <a class="reference internal" href="background.html"><span class="doc">spin-up 背景与 MPS 初值生成</span></a>。这些任务只完成源码和生成核对，不把 spin-up 配置可生成写成所有网格已经完成 HPC 实跑。</p>
+<section id="spinup-fcst-create-mcv-namelist">
+<h2>spinup/fcst/create_mcv_namelist：准备轨迹预报<a class="headerlink" href="#spinup-fcst-create-mcv-namelist" title="链接到此标题。">#</a></h2>
+<section id="id1">
+<h3>任务标识与业务目的<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h3>
+<p>节点 <code class="docutils literal notranslate"><span class="pre">/admin/spinup/fcst/create_mcv_namelist</span></code> 将 MPS 初值接入 MCV 工作区，并生成模式积分、输出、日志和 CCPL 时间配置。Shell runner 不接入。</p>
+</section>
+<section id="id2">
+<h3>依赖与执行时机<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<p>fcst family 等待整个 bckg family complete；本任务是 fcst 首任务，forecast 等待它 complete。spin-up 分支在脚本中优先于 ENABLE_DA 分支，确保即使 GDA 配置启用 DA，本次预报仍读取 MPS 初值而不是正常 DA 分析场。</p>
+</section>
+<section id="id3">
+<h3>输入<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>程序与静态数据</strong>：MCV 骨架、<code class="docutils literal notranslate"><span class="pre">PROJECT_BASE_DIR/SHARE/FIX_DATA/v16.1.5</span></code>、<code class="docutils literal notranslate"><span class="pre">make_input_nml.sh</span></code>、CCPL 配置骨架；</p></li>
+<li><p><strong>动态输入</strong>：<code class="docutils literal notranslate"><span class="pre">MPS_RUN_BASE_DIR/run/mcv_input_${START_TIME}0000.nc</span></code>；</p></li>
+<li><p><strong>配置输入</strong>：<code class="docutils literal notranslate"><span class="pre">main.model</span></code> 的网格、积分步长和动力参数，<code class="docutils literal notranslate"><span class="pre">main.forecast</span></code> 的 forecast_length、output_interval、traj_save_time，以及 START_TIME；</p></li>
+<li><p><strong>运行环境</strong>：生成脚本使用 bc 计算 CCPL 当日秒数，工作目录必须可写。</p></li>
+</ul>
+<p>GDA 默认 forecast_length=12 小时、traj_save_time=1800 秒；这两个值决定后续轨迹数量和间隔。</p>
+</section>
+<section id="id4">
+<h3>输出与数据交接<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<p>输出包括 MCV 数据目录中的 <code class="docutils literal notranslate"><span class="pre">namelist.atm</span></code>、<code class="docutils literal notranslate"><span class="pre">input.nml</span></code>、<code class="docutils literal notranslate"><span class="pre">MCV.nml</span></code>、从 MPS 复制的初始 <code class="docutils literal notranslate"><span class="pre">mcv_input_*.nc</span></code>，以及 <code class="docutils literal notranslate"><span class="pre">CCPL_dir/config/all/env_run.xml</span></code>。MCV.nml 还指定模式日志 <code class="docutils literal notranslate"><span class="pre">MCV/job_logs/PMCV.MCV.log</span></code>。这些文件仅供本次 spin-up 预报使用，不写 DATABANK 或长期归档。</p>
+</section>
+<section id="id5">
+<h3>程序、脚本与执行步骤<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h3>
+<p>调用链为 <code class="docutils literal notranslate"><span class="pre">run_create_mcv_namelist.ecf</span></code> → <code class="docutils literal notranslate"><span class="pre">scripts/main/create_mcv_namelist.sh</span></code> → <code class="docutils literal notranslate"><span class="pre">make_input_nml.sh</span></code>。脚本依次生成 namelist.atm，调用 make_input_nml.sh，生成 MCV.nml 和 env_run.xml，然后进入 MCV 数据目录，删除旧 <code class="docutils literal notranslate"><span class="pre">mcv_input_*.nc</span></code>，复制本次 MPS 初值并检查目标存在。</p>
+</section>
+<section id="id6">
+<h3>使用资源<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h3>
+<p>serial，固定墙钟 5 分钟；若进入 Slurm，使用默认串行队列 <code class="docutils literal notranslate"><span class="pre">serial</span></code>，不申请并行节点或 MPI rank，模板默认关闭自动 requeue。该值是当前通用模板默认，不是不同网格的性能验收值。</p>
+</section>
+<section id="id7">
+<h3>日志与诊断记录<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h3>
+<p>日志包含 namelist 生成、make_input_nml.sh、bc 和初值复制过程。没有 TSV 或 meter；MCV.nml 指定的 PMCV.MCV.log 是后续模式日志，不是本任务完成标志。</p>
+</section>
+<section id="id8">
+<h3>成功判据与失败行为<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p>各配置文件生成且 MPS 初值复制目标存在时 complete；</p></li>
+<li><p>make_input_nml.sh、bc 或文件写入失败时任务失败；</p></li>
+<li><p>MPS 初值缺失或复制失败时不应启动 forecast；</p></li>
+<li><p>目标存在性不证明 MCV.nml 与网格/静态资料科学兼容。</p></li>
+</ul>
+</section>
+<section id="id9">
+<h3>重跑、恢复与并发安全<a class="headerlink" href="#id9" title="链接到此标题。">#</a></h3>
+<p>重跑会覆盖 namelist 和 env_run.xml，并删除 MCV 数据目录中的旧 <code class="docutils literal notranslate"><span class="pre">mcv_input_*.nc</span></code>。必须停止旧 forecast、forecast_monitor 和 archive_traj；重跑后完整执行这些下游。修改 YAML 时应重新生成配置与作业，不能只手工改一个 namelist 作为持久配置。</p>
+</section>
+<section id="id10">
+<h3>证据与相关链接<a class="headerlink" href="#id10" title="链接到此标题。">#</a></h3>
+<p>事实来源为 <code class="docutils literal notranslate"><span class="pre">scripts/main/create_mcv_namelist.sh</span></code> 和 spinup 作业包装。正常预报对应任务将在 <a class="reference internal" href="../../fcst/index.html"><span class="doc">main/fcst：模式积分与产品交接</span></a> 中说明，模式静态数据见 <a class="reference internal" href="../../../data/static.html"><span class="doc">静态数据</span></a>。</p>
+</section>
+</section>
+<section id="spinup-fcst-forecast-12">
+<h2>spinup/fcst/forecast：执行 12 小时轨迹预报<a class="headerlink" href="#spinup-fcst-forecast-12" title="链接到此标题。">#</a></h2>
+<section id="id11">
+<h3>任务标识与业务目的<a class="headerlink" href="#id11" title="链接到此标题。">#</a></h3>
+<p>节点 <code class="docutils literal notranslate"><span class="pre">/admin/spinup/fcst/forecast</span></code> 从 MPS 初值启动 MCV_global，产生 12 小时模式输出和槽轨迹。它是 S2 的主要计算任务，不是日常 GDA 的 DA 过程。</p>
+</section>
+<section id="id12">
+<h3>依赖与执行时机<a class="headerlink" href="#id12" title="链接到此标题。">#</a></h3>
+<p>等待 create_mcv_namelist complete。ecFlow 业务脚本启动后设置 <code class="docutils literal notranslate"><span class="pre">clean_ready</span></code> 事件，forecast_monitor 由该事件释放。archive_traj 不直接等待 forecast 进程，而是等待 monitor 完整检查结束。</p>
+</section>
+<section id="id13">
+<h3>输入<a class="headerlink" href="#id13" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>动态输入</strong>：本次 MCV.nml、namelist.atm、input.nml、env_run.xml 和 MPS 初值；</p></li>
+<li><p><strong>静态输入</strong>：MCV_global、FIX_DATA、CCPL 配置和模式固定数据；</p></li>
+<li><p><strong>运行库</strong>：NCEPLIBS、MPI、NetCDF、PnetCDF、Jasper、libpng 等站点环境；</p></li>
+<li><p><strong>资源配置</strong>：<code class="docutils literal notranslate"><span class="pre">main.forecast.workload</span></code> 与 <code class="docutils literal notranslate"><span class="pre">main.forecast.run_tasks_per_node</span></code>；</p></li>
+<li><p><strong>时间配置</strong>：START_TIME、forecast_length、output_interval、traj_save_time。</p></li>
+</ul>
+</section>
+<section id="id14">
+<h3>输出与数据交接<a class="headerlink" href="#id14" title="链接到此标题。">#</a></h3>
+<p>输出写入 MCV 工作区，主要包括 run/atm/MCV/data 下的 modelvar、postvar、非零时效轨迹、零时效原始文件，以及 job_logs/PMCV.MCV.log。monitor 消费 modelvar/postvar；archive_traj 消费轨迹并发布到 XB；post 产品不是本 spin-up 链的必需验收点。</p>
+</section>
+<section id="id15">
+<h3>程序、脚本与执行步骤<a class="headerlink" href="#id15" title="链接到此标题。">#</a></h3>
+<p>调用链为 <code class="docutils literal notranslate"><span class="pre">run_forecast.ecf</span></code> → <code class="docutils literal notranslate"><span class="pre">scripts/main/forecast.sh</span></code> → <code class="docutils literal notranslate"><span class="pre">MCV_global</span></code>。脚本在 ecFlow 下先发送 clean_ready，设置 OMP=1、PnetCDF 和 MPI 环境，加载站点模块，使用 <code class="docutils literal notranslate"><span class="pre">scontrol</span> <span class="pre">show</span> <span class="pre">hostnames</span></code> 生成 hosts，再按节点数乘每节点运行 rank 计算总 np，通过 mpirun 启动 MCV_global MCV.nml。</p>
+</section>
+<section id="id16">
+<h3>使用资源<a class="headerlink" href="#id16" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 45.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>当前通用默认</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>作业类型与队列</p></td>
+<td><p>parallel；默认 parallel 队列 <code class="docutils literal notranslate"><span class="pre">normal</span></code></p></td>
+<td><p>由全局 workload 提供</p></td>
+</tr>
+<tr class="row-odd"><td><p>申请侧</p></td>
+<td><p>16 节点、每节点 64 task</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">main.forecast.workload</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>运行侧</p></td>
+<td><p>每节点 48 rank，OMP=1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">main.forecast.run_tasks_per_node</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>墙钟</p></td>
+<td><p>6 小时</p></td>
+<td><p>spinup 作业模板固定值</p></td>
+</tr>
+<tr class="row-even"><td><p>自动 requeue</p></td>
+<td><p>禁止</p></td>
+<td><p>避免调度器自动重复模式积分</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>申请 64 task 与实际运行 48 rank 是不同层次，不能把二者合并成一个“核数”。脚本使用 Slurm 节点清单，实际执行环境必须提供相应命令和分配。</p>
+</section>
+<section id="id17">
+<h3>日志与诊断记录<a class="headerlink" href="#id17" title="链接到此标题。">#</a></h3>
+<p>作业日志包含模块加载、hosts、mpirun 和进程输出；模式内部日志为 <code class="docutils literal notranslate"><span class="pre">MCV/job_logs/PMCV.MCV.log</span></code>。clean_ready 是 monitor 的调度事件，不是输出就绪证明；逐时效证据由 forecast_hours meter 提供。</p>
+</section>
+<section id="id18">
+<h3>成功判据与失败行为<a class="headerlink" href="#id18" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 46.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>情况</p></th>
+<th class="head"><p>行为与数据结果</p></th>
+<th class="head"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MCV_global 正常结束</p></td>
+<td><p>模式进程完成，等待 monitor 验证输出</p></td>
+<td><p>forecast complete</p></td>
+</tr>
+<tr class="row-odd"><td><p>提交、模块、Slurm 或 MPI 失败</p></td>
+<td><p>不产生完整预报</p></td>
+<td><p>失败</p></td>
+</tr>
+<tr class="row-even"><td><p>进程结束但某时效输出缺失/为空</p></td>
+<td><p>forecast 可能已结束，monitor 持续检查并超时</p></td>
+<td><p>不能视为业务成功</p></td>
+</tr>
+<tr class="row-odd"><td><p>模式输出存在但科学内容异常</p></td>
+<td><p>当前脚本不做科学质量验收</p></td>
+<td><p>需另行验证</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id19">
+<h3>重跑、恢复与并发安全<a class="headerlink" href="#id19" title="链接到此标题。">#</a></h3>
+<p>重跑 forecast 前必须停止旧 monitor/archive，确认旧 modelvar/postvar 和轨迹不会被误认为本次新输出。需要清理或隔离旧 MCV 输出，重跑后重新执行 monitor 和 archive_traj。不要并发运行两个写同一 MCV 工作区的 forecast，也不要依赖调度器自动 requeue。</p>
+</section>
+<section id="id20">
+<h3>证据与相关链接<a class="headerlink" href="#id20" title="链接到此标题。">#</a></h3>
+<p>事实来源为 <code class="docutils literal notranslate"><span class="pre">flow/fcst.py</span></code>、spinup run_forecast 模板和 <code class="docutils literal notranslate"><span class="pre">scripts/main/forecast.sh</span></code>。当前资源值是通用默认，不代表 50/25 km 已完成性能或科学验收。</p>
+</section>
+</section>
+<section id="spinup-fcst-forecast-monitor">
+<h2>spinup/fcst/forecast_monitor：检查逐时效输出<a class="headerlink" href="#spinup-fcst-forecast-monitor" title="链接到此标题。">#</a></h2>
+<section id="id21">
+<h3>任务标识与业务目的<a class="headerlink" href="#id21" title="链接到此标题。">#</a></h3>
+<p>节点 <code class="docutils literal notranslate"><span class="pre">/admin/spinup/fcst/forecast_monitor</span></code> 逐个检查预报时效的 modelvar 和 postvar，并用 ecFlow meter 发布实际文件进度。它不运行模式，也不修复缺失输出。</p>
+</section>
+<section id="id22">
+<h3>依赖与执行时机<a class="headerlink" href="#id22" title="链接到此标题。">#</a></h3>
+<p>由 forecast 的 <code class="docutils literal notranslate"><span class="pre">clean_ready</span></code> 事件启动，与 forecast 进程并发监控逐步产生的文件。archive_traj 等待 monitor complete。meter 名为 <code class="docutils literal notranslate"><span class="pre">forecast_hours</span></code>，范围为 -1 到 forecast_length。</p>
+</section>
+<section id="id23">
+<h3>输入<a class="headerlink" href="#id23" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>动态输入</strong>：MCV run/atm/MCV/data 下每个时效的 <code class="docutils literal notranslate"><span class="pre">modelvar&lt;有效时刻&gt;*</span></code> 和 <code class="docutils literal notranslate"><span class="pre">postvar&lt;有效时刻&gt;*</span></code>；</p></li>
+<li><p><strong>配置输入</strong>：START_TIME、FORECAST_LENGTH、OUTPUT_INTERVAL、MCV_RUN_BASE_DIR；</p></li>
+<li><p><strong>工具输入</strong>：<code class="docutils literal notranslate"><span class="pre">utils/cycle_time.sh</span></code>、ecflow_client；</p></li>
+<li><p><strong>静态数据</strong>：无新增静态资料，但 MCV 工作区必须保持监控期间可读。</p></li>
+</ul>
+</section>
+<section id="id24">
+<h3>输出与数据交接<a class="headerlink" href="#id24" title="链接到此标题。">#</a></h3>
+<p>输出为每个就绪时效更新的 forecast_hours meter 和检查日志，不生成新的模式产品。有效时刻前缀由 START_TIME 加预报小时计算，按 12 位前缀匹配，兼容 12/14 位命名。该 meter 可放行其他时效任务；spin-up 的 archive_traj 仍等待 monitor 整体 complete。</p>
+</section>
+<section id="id25">
+<h3>程序、脚本与执行步骤<a class="headerlink" href="#id25" title="链接到此标题。">#</a></h3>
+<p>调用链为 <code class="docutils literal notranslate"><span class="pre">run_forecast_monitor.ecf</span></code> → <code class="docutils literal notranslate"><span class="pre">scripts/main/forecast_monitor.sh</span></code> → stat/ecflow_client。脚本按 <code class="docutils literal notranslate"><span class="pre">seq</span> <span class="pre">0</span> <span class="pre">OUTPUT_INTERVAL</span> <span class="pre">FORECAST_LENGTH</span></code> 逐时效执行：</p>
+<ol class="arabic simple">
+<li><p>计算有效时刻前缀，收集两类文件；</p></li>
+<li><p>任一类别无文件或存在空文件时继续等待；</p></li>
+<li><p>两次检查之间等待 10 秒，比较两类文件总大小；</p></li>
+<li><p>总大小稳定后用 <code class="docutils literal notranslate"><span class="pre">ecflow_client</span> <span class="pre">--meter</span> <span class="pre">forecast_hours</span> <span class="pre">&lt;hour&gt;</span></code> 发布进度；</p></li>
+<li><p>单个时效等待超过 7200 秒时报错退出。</p></li>
+</ol>
+</section>
+<section id="id26">
+<h3>使用资源<a class="headerlink" href="#id26" title="链接到此标题。">#</a></h3>
+<p>serial，固定墙钟 6 小时；无并行节点、MPI 或 OMP，使用通用串行队列（若提交 Slurm），模板默认关闭自动 requeue。脚本检查间隔 30 秒、稳定复查 10 秒、单时效最大等待 7200 秒，这些是脚本固定值，不是 YAML 中的 prepare 轮询参数。</p>
+</section>
+<section id="id27">
+<h3>日志、事件与诊断记录<a class="headerlink" href="#id27" title="链接到此标题。">#</a></h3>
+<p>日志包含每个时效的有效时刻前缀、检查次数、总大小和 meter 更新。forecast_hours 是核心诊断状态。没有 TSV；排障应同时查看 monitor 日志和对应时效的实际文件。</p>
+</section>
+<section id="id28">
+<h3>成功判据与失败行为<a class="headerlink" href="#id28" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p>所有生成清单中的时效均满足两类文件非空且总大小稳定，脚本结束，monitor complete；</p></li>
+<li><p>某时效缺一类文件、存在空文件或持续变化时继续等待；</p></li>
+<li><p>单时效超时或 ecflow_client 更新失败时任务失败；</p></li>
+<li><p>meter 到达某小时只证明该时效通过文件检查，不证明整个预报完成或科学内容正确。</p></li>
+</ul>
+</section>
+<section id="id29">
+<h3>重跑、恢复与并发安全<a class="headerlink" href="#id29" title="链接到此标题。">#</a></h3>
+<p>如果只是旧 monitor 异常而 forecast 输出保持完整，可重新运行 monitor；若 forecast 已重跑，必须重新运行 monitor，避免旧 meter 和旧文件状态混入。不要让两个 monitor 同时向同一节点写 meter。monitor 重跑不会补齐模式文件，缺失时需回到 forecast 排查。</p>
+</section>
+<section id="id30">
+<h3>证据与相关链接<a class="headerlink" href="#id30" title="链接到此标题。">#</a></h3>
+<p>事实来源为 <code class="docutils literal notranslate"><span class="pre">scripts/main/forecast_monitor.sh</span></code> 和 spinup 模板。Shell runner 不接入 forecast_monitor；正常 Shell 模式不能据此声称具备相同 meter 监控能力。</p>
+</section>
+</section>
+<section id="spinup-fcst-archive-traj">
+<h2>spinup/fcst/archive_traj：发布首轮轨迹<a class="headerlink" href="#spinup-fcst-archive-traj" title="链接到此标题。">#</a></h2>
+<section id="id31">
+<h3>任务标识与业务目的<a class="headerlink" href="#id31" title="链接到此标题。">#</a></h3>
+<p>节点 <code class="docutils literal notranslate"><span class="pre">/admin/spinup/fcst/archive_traj</span></code> 将 MCV 非零时效轨迹按有效时刻改名并复制到 DATABANK 的下一轮/首窗 XB 目录，供 GDA 背景检查和 OMA 使用。</p>
+</section>
+<section id="id32">
+<h3>依赖与执行时机<a class="headerlink" href="#id32" title="链接到此标题。">#</a></h3>
+<p>等待 forecast_monitor complete，因此所有预期输出时效已经通过监控检查。它是 fcst family 的一部分；spinup_done 等待包括本任务在内的整个 fcst family complete。</p>
+</section>
+<section id="id33">
+<h3>输入<a class="headerlink" href="#id33" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>动态输入</strong>：MCV run/atm/MCV/data 下 <code class="docutils literal notranslate"><span class="pre">mcv_input_*_&lt;5位分钟偏移&gt;.nc</span></code> 非零时效轨迹；零时效无偏移裸文件保留在运行目录；</p></li>
+<li><p><strong>配置输入</strong>：START_TIME、FORECAST_LENGTH、TRAJ_SAVE_TIME、CYCLE_INCR、MCV_RUN_BASE_DIR、DATABANK_BASE_DIR；</p></li>
+<li><p><strong>工具输入</strong>：<code class="docutils literal notranslate"><span class="pre">utils/cycle_time.sh</span></code>；</p></li>
+<li><p><strong>静态数据</strong>：无新增静态资料，但目标 XB 文件系统必须支持写入和后续共享读取。</p></li>
+</ul>
+</section>
+<section id="id34">
+<h3>输出与数据交接<a class="headerlink" href="#id34" title="链接到此标题。">#</a></h3>
+<p>目标目录为 <code class="docutils literal notranslate"><span class="pre">DATABANK_BASE_DIR/XB/&lt;START_TIME+CYCLE_INCR&gt;</span></code>；默认 spin-up 提前量等于窗口长度时即 <code class="docutils literal notranslate"><span class="pre">XB/&lt;SPINUP_T0+CYCLE_START_OFFSET&gt;</span></code>。每个源轨迹按 <code class="docutils literal notranslate"><span class="pre">valid_time=START_TIME+offset</span></code> 改为 14 位有效时刻文件名并 cp 到目标，源文件保留。</p>
+<p>轨迹数量由 <code class="docutils literal notranslate"><span class="pre">FORECAST_LENGTH*3600/TRAJ_SAVE_TIME</span></code> 决定。脚本复制所有非零时效轨迹；首窗检查只选择目标窗口内的槽，不能把目录中存在更多轨迹误认为全部属于首窗。</p>
+</section>
+<section id="id35">
+<h3>程序、脚本与执行步骤<a class="headerlink" href="#id35" title="链接到此标题。">#</a></h3>
+<p>调用链为 <code class="docutils literal notranslate"><span class="pre">run_archive_traj.ecf</span></code> → <code class="docutils literal notranslate"><span class="pre">scripts/main/archive_traj.sh</span></code> → find/cp。脚本先派生目标目录，计算轨迹间隔和数量，再逐偏移查找非空源文件、计算有效时刻并复制。任何缺失会累计，循环结束后以非零状态失败。</p>
+</section>
+<section id="id36">
+<h3>使用资源<a class="headerlink" href="#id36" title="链接到此标题。">#</a></h3>
+<p>serial，固定墙钟 5 分钟；无 MPI/OMP，若进入 Slurm 使用默认串行队列，默认关闭自动 requeue。实际耗时取决于轨迹数量、文件大小和共享文件系统；5 分钟是当前模板值。</p>
+</section>
+<section id="id37">
+<h3>日志与诊断记录<a class="headerlink" href="#id37" title="链接到此标题。">#</a></h3>
+<p>日志包含源目录、目标目录、预期轨迹数量、每个缺失模式和最终复制数量。没有独立 TSV 或完成标志文件；最终首窗验收由 spinup_done 提供。</p>
+</section>
+<section id="id38">
+<h3>成功判据与失败行为<a class="headerlink" href="#id38" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p>所有预期非零轨迹均找到非空源并复制成功时 complete；</p></li>
+<li><p>任一缺失/为空会记录错误并最终失败，但已复制文件不会自动回滚；</p></li>
+<li><p>cp 或目录写入失败使任务失败；</p></li>
+<li><p>complete 证明脚本预期的轨迹复制完成，不替代 spinup_done 的首窗槽检查。</p></li>
+</ul>
+</section>
+<section id="id39">
+<h3>重跑、恢复与并发安全<a class="headerlink" href="#id39" title="链接到此标题。">#</a></h3>
+<p>重跑会以 cp 覆盖目标同名文件，失败时可能留下新旧混合集合。重跑前必须停止首窗 GDA、OMA 和其他读取该 XB 的任务；如果源轨迹版本改变，应先制定清理或隔离策略，避免旧槽混入。不要并发运行两个写同一 XB 目标的 archive_traj。</p>
+</section>
+<section id="id40">
+<h3>证据与相关链接<a class="headerlink" href="#id40" title="链接到此标题。">#</a></h3>
+<p>事实来源为 <code class="docutils literal notranslate"><span class="pre">scripts/main/archive_traj.sh</span></code> 和 spinup 模板。DATABANK 契约见 <a class="reference internal" href="../../../data/databank.html"><span class="doc">DATABANK 接力区</span></a>，正常 S3 轨迹任务将在 <a class="reference internal" href="../../fcst/index.html"><span class="doc">main/fcst：模式积分与产品交接</span></a> 中展开。</p>
+</section>
+</section>
+<section id="spinup-spinup-done">
+<h2>spinup/spinup_done：验证首窗背景<a class="headerlink" href="#spinup-spinup-done" title="链接到此标题。">#</a></h2>
+<section id="id41">
+<h3>任务标识与业务目的<a class="headerlink" href="#id41" title="链接到此标题。">#</a></h3>
+<p>节点 <code class="docutils literal notranslate"><span class="pre">/admin/spinup/spinup_done</span></code> 是 S2 的最终只读验收任务，检查真实目标起点 T0 的 XB 首窗是否包含全部候选槽。它不生成或修补背景文件。</p>
+</section>
+<section id="id42">
+<h3>依赖与执行时机<a class="headerlink" href="#id42" title="链接到此标题。">#</a></h3>
+<p>等待 fcst family complete，即 namelist、forecast、monitor 和 archive_traj 均完成。正常 S3 不依赖 spinup_done 的跨 family trigger，而是在首轮 prepare 中通过 check_bckg_xb 再次检查实际 XB 数据。</p>
+</section>
+<section id="id43">
+<h3>输入<a class="headerlink" href="#id43" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>动态输入</strong>：<code class="docutils literal notranslate"><span class="pre">DATABANK_BASE_DIR/XB/&lt;T0&gt;</span></code> 下的 <code class="docutils literal notranslate"><span class="pre">mcv_input_&lt;槽有效时刻&gt;*</span></code>；</p></li>
+<li><p><strong>时间配置</strong>：SPINUP_T0、CYCLE_START_OFFSET、CYCLE_INCR、SLOT_INCR、NSLOT；</p></li>
+<li><p><strong>工具输入</strong>：<code class="docutils literal notranslate"><span class="pre">utils/cycle_time.sh</span></code>；</p></li>
+<li><p><strong>静态数据</strong>：无。T0 由 SPINUP_T0 加偏移得到，不使用 spin-up START_TIME 作为验收目录。</p></li>
+</ul>
+</section>
+<section id="id44">
+<h3>输出与数据交接<a class="headerlink" href="#id44" title="链接到此标题。">#</a></h3>
+<p>输出只有检查日志和任务 complete 状态，不创建 <code class="docutils literal notranslate"><span class="pre">.done</span></code>、TSV 或其他业务文件。下游 S3 仍通过 check_bckg_xb 读取 XB；spinup_done 本身不是跨 suite 数据锁。</p>
+</section>
+<section id="id45">
+<h3>程序、脚本与执行步骤<a class="headerlink" href="#id45" title="链接到此标题。">#</a></h3>
+<p>调用链为 <code class="docutils literal notranslate"><span class="pre">run_spinup_done.ecf</span></code> → <code class="docutils literal notranslate"><span class="pre">scripts/admin/spinup_done.sh</span></code> → find。脚本计算 T0，检查 XB 目录存在，再遍历 0..NSLOT，计算每个槽的 12 位有效时刻前缀，用 find 检查至少一个非空匹配文件，最后汇总缺失数量。</p>
+</section>
+<section id="id46">
+<h3>使用资源<a class="headerlink" href="#id46" title="链接到此标题。">#</a></h3>
+<p>serial，固定墙钟 5 分钟；无并行计算，使用通用串行资源（若提交 Slurm），默认关闭自动 requeue。检查开销主要来自目录和文件元数据访问。</p>
+</section>
+<section id="id47">
+<h3>日志与诊断记录<a class="headerlink" href="#id47" title="链接到此标题。">#</a></h3>
+<p>日志列出 XB 目录、窗口、槽间隔、期望数量、每个缺失槽和最终 ready 行。没有诊断 TSV；日志和实际文件共同构成首窗验收证据。</p>
+</section>
+<section id="id48">
+<h3>成功判据与失败行为<a class="headerlink" href="#id48" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 45.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>情况</p></th>
+<th class="head"><p>行为与数据结果</p></th>
+<th class="head"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>所有候选槽均有非空匹配文件</p></td>
+<td><p>首窗数据检查通过</p></td>
+<td><p>complete</p></td>
+</tr>
+<tr class="row-odd"><td><p>XB 目录不存在</p></td>
+<td><p>不执行槽检查</p></td>
+<td><p>明确失败</p></td>
+</tr>
+<tr class="row-even"><td><p>一个或多个槽缺失/为空</p></td>
+<td><p>列出全部缺失槽，不修改文件</p></td>
+<td><p>明确失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>文件存在但科学内容错误</p></td>
+<td><p>本任务不解析 NetCDF 内容</p></td>
+<td><p>仍需科学验收</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id49">
+<h3>重跑、恢复与并发安全<a class="headerlink" href="#id49" title="链接到此标题。">#</a></h3>
+<p>本任务只读，可在修复 XB 后单独 requeue。它不能修复轨迹缺失；若需要重跑 archive_traj，应先停止本检查及首窗消费者。complete 后仍需确认 S3 的 check_bckg_xb 使用相同 T0、窗口和文件命名，并避免其他任务在首窗启动后覆盖这些文件。</p>
+</section>
+<section id="id50">
+<h3>证据与相关链接<a class="headerlink" href="#id50" title="链接到此标题。">#</a></h3>
+<p>事实来源为 <code class="docutils literal notranslate"><span class="pre">scripts/admin/spinup_done.sh</span></code> 和 spinup 构建代码。首窗后的正常流程见 <a class="reference internal" href="../../../scenarios/s3_gda_cycling.html"><span class="doc">S3：GDA 循环同化</span></a>，XB 检查详情见 <a class="reference internal" href="../../prepare/background_relay.html"><span class="doc">接力背景检查：XB 与 GDA 分析场</span></a>。</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="background.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">spin-up 背景与 MPS 初值生成</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../time_triggers.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">time_triggers：时间触发</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spinup-fcst-create-mcv-namelist">spinup/fcst/create_mcv_namelist：准备轨迹预报</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">任务标识与业务目的</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">依赖与执行时机</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">输入</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">输出与数据交接</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">程序、脚本与执行步骤</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">使用资源</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">日志与诊断记录</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">成功判据与失败行为</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">重跑、恢复与并发安全</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">证据与相关链接</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spinup-fcst-forecast-12">spinup/fcst/forecast：执行 12 小时轨迹预报</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">任务标识与业务目的</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">依赖与执行时机</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">输入</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">输出与数据交接</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">程序、脚本与执行步骤</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">使用资源</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">日志与诊断记录</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">成功判据与失败行为</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">重跑、恢复与并发安全</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">证据与相关链接</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spinup-fcst-forecast-monitor">spinup/fcst/forecast_monitor：检查逐时效输出</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">任务标识与业务目的</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">依赖与执行时机</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">输入</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">输出与数据交接</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">程序、脚本与执行步骤</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">使用资源</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">日志、事件与诊断记录</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">成功判据与失败行为</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">重跑、恢复与并发安全</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">证据与相关链接</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spinup-fcst-archive-traj">spinup/fcst/archive_traj：发布首轮轨迹</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">任务标识与业务目的</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">依赖与执行时机</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">输入</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">输出与数据交接</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">程序、脚本与执行步骤</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">使用资源</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">日志与诊断记录</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">成功判据与失败行为</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">重跑、恢复与并发安全</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">证据与相关链接</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spinup-spinup-done">spinup/spinup_done：验证首窗背景</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">任务标识与业务目的</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">依赖与执行时机</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">输入</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">输出与数据交接</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">程序、脚本与执行步骤</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">使用资源</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id47">日志与诊断记录</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id48">成功判据与失败行为</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id49">重跑、恢复与并发安全</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id50">证据与相关链接</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, cemc-oper.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    由 <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0创建。
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  使用 <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0构建.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

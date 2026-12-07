@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>索引 &#8212; MCV Workflow  文档</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+
+    <script src="_static/documentation_options.js?v=1663b99f"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="索引" href="#" />
+    <link rel="search" title="搜索" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="网页导航">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MCV Workflow  文档</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="搜索" aria-label="搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">搜索</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started/index.html">
+    快速开始
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/index.html">
+    用户指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="develop/index.html">
+    开发指南
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    参考
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="亮色"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="暗色"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>亮色</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>暗色</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">索引</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#J"><strong>J</strong></a>
+ | <a href="#K"><strong>K</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.admin">admin() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.admin_component">admin_component（mcv_workflow.flow.system.McvGfsSystem 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.admin.AdminComponent">AdminComponent（mcv_workflow.flow.admin 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.AdminConfig">AdminConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataCheckConfig.alarm_check_count">alarm_check_count（mcv_workflow.config.DataCheckConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.amv_assi_win">amv_assi_win（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.amv_bckg_lead_hours">amv_bckg_lead_hours（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.amv_bckg_prior_offset_hours">amv_bckg_prior_offset_hours（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.amv_obs_time_slot">amv_obs_time_slot（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaObservationsConfig.amv_qc_enabled">amv_qc_enabled（mcv_workflow.config.DaObservationsConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.amv_source">amv_source（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.AmvQcConfig">AmvQcConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig.analysis_type">analysis_type（mcv_workflow.config.DaConfig 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.fcst.FcstComponent.archive">archive() （mcv_workflow.flow.fcst.FcstComponent 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.archive">archive() （mcv_workflow.flow.post.DataComponent 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ArchiveConfig">ArchiveConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.AutoBcConfig">AutoBcConfig（mcv_workflow.config 中的类）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.base.BaseContainer">BaseContainer（mcv_workflow.flow.base 中的类）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry">BaseHookRegistry（mcv_workflow.hooks 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig">BaseWorkflowConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.prepare.PrepareComponent.bckg">bckg() （mcv_workflow.flow.prepare.PrepareComponent 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.prepare.PrepareComponent.bckg_ncep_gfs">bckg_ncep_gfs() （mcv_workflow.flow.prepare.PrepareComponent 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BckgCheckConfig">BckgCheckConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig.bcor_res">bcor_res（mcv_workflow.config.DaConfig 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.admin.AdminComponent.build">build() （mcv_workflow.flow.admin.AdminComponent 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.da.DaComponent.build">build() （mcv_workflow.flow.da.DaComponent 方法）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.fcst.FcstComponent.build">build() （mcv_workflow.flow.fcst.FcstComponent 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.build">build() （mcv_workflow.flow.post.DataComponent 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.prepare.PrepareComponent.build">build() （mcv_workflow.flow.prepare.PrepareComponent 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.build_data">build_data() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.build_main">build_main() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.build_prepare">build_prepare() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.build_suite">build_suite() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+      <li><a href="api/util.html#mcv_workflow.build_info.BuildInfo.build_time">build_time（mcv_workflow.build_info.BuildInfo 属性）</a>
+</li>
+      <li><a href="api/util.html#mcv_workflow.build_info.BuildInfo">BuildInfo（mcv_workflow.build_info 中的类）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.DataCheckConfig.check_interval">check_interval（mcv_workflow.config.DataCheckConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ArchiveConfig.cleanup_enabled">cleanup_enabled（mcv_workflow.config.ArchiveConfig 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry.clear">clear() （mcv_workflow.hooks.BaseHookRegistry 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.HousekeepConfig.clear_day">clear_day（mcv_workflow.config.HousekeepConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.TaskResource.compile">compile() （mcv_workflow.config.TaskResource 方法）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookContext.component">component（mcv_workflow.hooks.engine.EngineHookContext 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.AmvQcConfig.compute_margin_seconds">compute_margin_seconds（mcv_workflow.config.AmvQcConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.config_channel_variables">config_channel_variables()（在 mcv_workflow.config 模块中）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.base.BaseContainer.config">config（mcv_workflow.flow.base.BaseContainer 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.config">config（mcv_workflow.flow.system.McvGfsSystem 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.prepare.PrepareComponent.copy_dir">copy_dir() （mcv_workflow.flow.prepare.PrepareComponent 方法）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry.count_hooks">count_hooks() （mcv_workflow.hooks.BaseHookRegistry 方法）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.create_hook_decorator">create_hook_decorator()（在 mcv_workflow.hooks 模块中）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.create_suite">create_suite()（在 mcv_workflow.flow.system 模块中）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.prepare.PrepareComponent.cycle_complete">cycle_complete() （mcv_workflow.flow.prepare.PrepareComponent 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.CycleConfig.cycle_label">cycle_label（mcv_workflow.config.CycleConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.CycleConfig">CycleConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.cycles">cycles（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.CycleTimingConfig">CycleTimingConfig（mcv_workflow.config 中的类）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.da.DaComponent.da_config">da_config（mcv_workflow.flow.da.DaComponent 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.da.DaComponent">DaComponent（mcv_workflow.flow.da 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig">DaConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaGridConfig">DaGridConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaInnerConfig">DaInnerConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaObservationsConfig">DaObservationsConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaOuterConfig">DaOuterConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookPoint.DATA_AFTER_ALL_STEPS">DATA_AFTER_ALL_STEPS（mcv_workflow.hooks.engine.EngineHookPoint 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookPoint.DATA_AFTER_GRIB2_ORIG">DATA_AFTER_GRIB2_ORIG（mcv_workflow.hooks.engine.EngineHookPoint 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookPoint.DATA_AFTER_INITIAL">DATA_AFTER_INITIAL（mcv_workflow.hooks.engine.EngineHookPoint 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookPoint.DATA_ARCHIVE">DATA_ARCHIVE（mcv_workflow.hooks.engine.EngineHookPoint 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataFinderConfig.data_client_base">data_client_base（mcv_workflow.config.DataFinderConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataFinderConfig.data_client_version">data_client_version（mcv_workflow.config.DataFinderConfig 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.data_component">data_component（mcv_workflow.flow.system.McvGfsSystem 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.data_config">data_config（mcv_workflow.flow.post.DataComponent 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataFinderConfig.data_finder_type">data_finder_type（mcv_workflow.config.DataFinderConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataConfig.data_finder">data_finder（mcv_workflow.config.DataConfig 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.DataConfig.data_type_prefix">data_type_prefix（mcv_workflow.config.DataConfig 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookPoint.DATA_UPLOAD">DATA_UPLOAD（mcv_workflow.hooks.engine.EngineHookPoint 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DatabankConfig">DatabankConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataCheckConfig">DataCheckConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent">DataComponent（mcv_workflow.flow.post 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataConfig">DataConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataFinderConfig">DataFinderConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookContext.data">data（mcv_workflow.hooks.engine.EngineHookContext 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.MainConfig.da">da（mcv_workflow.config.MainConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig.do_divjc">do_divjc（mcv_workflow.config.DaConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaGridConfig.dt">dt（mcv_workflow.config.DaGridConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.dt">dt（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.dump_model">dump_model（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.dump_post">dump_post（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.dumpstep">dumpstep（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaGridConfig.dx">dx（mcv_workflow.config.DaGridConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaGridConfig.dy">dy（mcv_workflow.config.DaGridConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.dz">dz（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.DaObservationsConfig.enable_amv_qc">enable_amv_qc（mcv_workflow.config.DaObservationsConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaObservationsConfig.enable_gnssro_obs">enable_gnssro_obs（mcv_workflow.config.DaObservationsConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaObservationsConfig.enable_sat_obs">enable_sat_obs（mcv_workflow.config.DaObservationsConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaObservationsConfig.enable_satob_obs">enable_satob_obs（mcv_workflow.config.DaObservationsConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SchedulingConfig.end_date">end_date（mcv_workflow.config.SchedulingConfig 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookContext">EngineHookContext（mcv_workflow.hooks.engine 中的类）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookPoint">EngineHookPoint（mcv_workflow.hooks.engine 中的类）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookRegistry">EngineHookRegistry（mcv_workflow.hooks.engine 中的类）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.base.BaseContainer.engine">engine（mcv_workflow.flow.base.BaseContainer 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.engine">engine（mcv_workflow.flow.system.McvGfsSystem 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookContext.engine">engine（mcv_workflow.hooks.engine.EngineHookContext 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.EnvironmentConfig">EnvironmentConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.AmvQcConfig.executable">executable（mcv_workflow.config.AmvQcConfig 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry.execute">execute() （mcv_workflow.hooks.BaseHookRegistry 方法）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookPoint.FCST_ARCHIVE">FCST_ARCHIVE（mcv_workflow.hooks.engine.EngineHookPoint 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.admin.AdminComponent.fcst_component">fcst_component（mcv_workflow.flow.admin.AdminComponent 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.fcst_component">fcst_component（mcv_workflow.flow.system.McvGfsSystem 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookPoint.FCST_UPLOAD">FCST_UPLOAD（mcv_workflow.hooks.engine.EngineHookPoint 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.fcst.FcstComponent">FcstComponent（mcv_workflow.flow.fcst 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ShellWorkload.for_suite">for_suite()（mcv_workflow.config.ShellWorkload 类方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.fcst.FcstComponent.forecast">forecast() （mcv_workflow.flow.fcst.FcstComponent 方法）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.fcst.FcstComponent.forecast_config">forecast_config（mcv_workflow.flow.fcst.FcstComponent 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.forecast_config">forecast_config（mcv_workflow.flow.post.DataComponent 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ForecastConfig.forecast_length">forecast_length（mcv_workflow.config.ForecastConfig 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.forecast_length">forecast_length（mcv_workflow.flow.post.DataComponent 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.forecast_steps">forecast_steps（mcv_workflow.flow.post.DataComponent 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ForecastConfig">ForecastConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.MainConfig.forecast">forecast（mcv_workflow.config.MainConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookContext.get">get() （mcv_workflow.hooks.engine.EngineHookContext 方法）</a>
+</li>
+      <li><a href="api/util.html#mcv_workflow.build_info.get_build_info">get_build_info()（在 mcv_workflow.build_info 模块中）</a>
+</li>
+      <li><a href="api/util.html#mcv_workflow.build_info.get_build_info_lines">get_build_info_lines()（在 mcv_workflow.build_info 模块中）</a>
+</li>
+      <li><a href="api/resources.html#mcv_workflow.resources.get_config_path">get_config_path()（在 mcv_workflow.resources 模块中）</a>
+</li>
+      <li><a href="api/util.html#mcv_workflow.util.get_default_workflow_repo_base_dir">get_default_workflow_repo_base_dir()（在 mcv_workflow.util 模块中）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.get_engine_hook_registry">get_engine_hook_registry()（在 mcv_workflow.hooks.engine 模块中）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry.get_hook_points">get_hook_points() （mcv_workflow.hooks.BaseHookRegistry 方法）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookRegistry.get_instance">get_instance()（mcv_workflow.hooks.engine.EngineHookRegistry 类方法）</a>
+</li>
+      <li><a href="api/resources.html#mcv_workflow.resources.get_jobs_path">get_jobs_path()（在 mcv_workflow.resources 模块中）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/resources.html#mcv_workflow.resources.get_resources_path">get_resources_path()（在 mcv_workflow.resources 模块中）</a>
+</li>
+      <li><a href="api/resources.html#mcv_workflow.resources.get_scripts_path">get_scripts_path()（在 mcv_workflow.resources 模块中）</a>
+</li>
+      <li><a href="api/resources.html#mcv_workflow.resources.get_templates_path">get_templates_path()（在 mcv_workflow.resources 模块中）</a>
+</li>
+      <li><a href="api/resources.html#mcv_workflow.resources.get_utils_path">get_utils_path()（在 mcv_workflow.resources 模块中）</a>
+</li>
+      <li><a href="api/util.html#mcv_workflow.build_info.get_version">get_version()（在 mcv_workflow.build_info 模块中）</a>
+</li>
+      <li><a href="api/util.html#mcv_workflow.util.get_workflow_repo_base_dir">get_workflow_repo_base_dir()（在 mcv_workflow.util 模块中）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SpinupConfig.gfs_run_offset_hours">gfs_run_offset_hours（mcv_workflow.config.SpinupConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.GraphConfig">GraphConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.gridsys">gridsys（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry.has_hooks">has_hooks() （mcv_workflow.hooks.BaseHookRegistry 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.base.BaseContainer.hook_registry">hook_registry（mcv_workflow.flow.base.BaseContainer 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.housekeep">housekeep() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.HousekeepConfig">HousekeepConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.housekeep">housekeep（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ArchiveConfig.hpc_archive_base_dir">hpc_archive_base_dir（mcv_workflow.config.ArchiveConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.hydrostatic_init">hydrostatic_init（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.initial">initial() （mcv_workflow.flow.post.DataComponent 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.InputsConfig">InputsConfig（mcv_workflow.config 中的类）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.int_obs">int_obs（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry.isolated">isolated() （mcv_workflow.hooks.BaseHookRegistry 方法）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.AmvQcConfig.job_walltime">job_walltime（mcv_workflow.config.AmvQcConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataCheckConfig.job_walltime">job_walltime（mcv_workflow.config.DataCheckConfig 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.admin.AdminComponent.jobs_dir">jobs_dir（mcv_workflow.flow.admin.AdminComponent 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.da.DaComponent.jobs_dir">jobs_dir（mcv_workflow.flow.da.DaComponent 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.fcst.FcstComponent.jobs_dir">jobs_dir（mcv_workflow.flow.fcst.FcstComponent 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.jobs_dir">jobs_dir（mcv_workflow.flow.post.DataComponent 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.prepare.PrepareComponent.jobs_dir">jobs_dir（mcv_workflow.flow.prepare.PrepareComponent 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.jobs_dir">jobs_dir（mcv_workflow.flow.system.McvGfsSystem 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.ArchiveConfig.keep_days">keep_days（mcv_workflow.config.ArchiveConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig.l_save_ai">l_save_ai（mcv_workflow.config.DaConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SpinupConfig.lead_hours">lead_hours（mcv_workflow.config.SpinupConfig 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.LibrariesConfig">LibrariesConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry.list_hooks">list_hooks() （mcv_workflow.hooks.BaseHookRegistry 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.load_config_from_file">load_config_from_file()（在 mcv_workflow.config 模块中）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.main">main() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.MainConfig">MainConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataCheckConfig.max_check_count">max_check_count（mcv_workflow.config.DataCheckConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataFinderConfig.max_check_count">max_check_count（mcv_workflow.config.DataFinderConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.max_step_da_h">max_step_da_h（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.max_step_da_l">max_step_da_l（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.max_step">max_step（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaGridConfig.mcv_dx">mcv_dx（mcv_workflow.config.DaGridConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.mcv_dx">mcv_dx（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaGridConfig.mcv_dy">mcv_dy（mcv_workflow.config.DaGridConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.mcv_dy">mcv_dy（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+      <li>
+    mcv_workflow.build_info
+
+      <ul>
+        <li><a href="api/util.html#module-mcv_workflow.build_info">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.cli
+
+      <ul>
+        <li><a href="api/cli.html#module-mcv_workflow.cli">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.config
+
+      <ul>
+        <li><a href="api/config.html#module-mcv_workflow.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.credential_hooks
+
+      <ul>
+        <li><a href="api/credential.html#module-mcv_workflow.credential_hooks">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.flow.admin
+
+      <ul>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.admin">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.flow.base
+
+      <ul>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.base">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.flow.da
+
+      <ul>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.da">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.flow.fcst
+
+      <ul>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.fcst">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.flow.post
+
+      <ul>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.post">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.flow.prepare
+
+      <ul>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.prepare">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.flow.system
+
+      <ul>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.system">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.hooks
+
+      <ul>
+        <li><a href="api/hooks.html#module-mcv_workflow.hooks">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.hooks.engine
+
+      <ul>
+        <li><a href="api/hooks.html#module-mcv_workflow.hooks.engine">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.resources
+
+      <ul>
+        <li><a href="api/resources.html#module-mcv_workflow.resources">module</a>
+</li>
+      </ul></li>
+      <li>
+    mcv_workflow.util
+
+      <ul>
+        <li><a href="api/util.html#module-mcv_workflow.util">module</a>
+</li>
+      </ul></li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem">McvGfsSystem（mcv_workflow.flow.system 中的类）</a>
+</li>
+      <li><a href="api/util.html#mcv_workflow.build_info.BuildInfo.model_config">model_config（mcv_workflow.build_info.BuildInfo 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.AdminConfig.model_config">model_config（mcv_workflow.config.AdminConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.AmvQcConfig.model_config">model_config（mcv_workflow.config.AmvQcConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ArchiveConfig.model_config">model_config（mcv_workflow.config.ArchiveConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.AutoBcConfig.model_config">model_config（mcv_workflow.config.AutoBcConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.model_config">model_config（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BckgCheckConfig.model_config">model_config（mcv_workflow.config.BckgCheckConfig 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.CycleConfig.model_config">model_config（mcv_workflow.config.CycleConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.CycleTimingConfig.model_config">model_config（mcv_workflow.config.CycleTimingConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig.model_config">model_config（mcv_workflow.config.DaConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaGridConfig.model_config">model_config（mcv_workflow.config.DaGridConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaInnerConfig.model_config">model_config（mcv_workflow.config.DaInnerConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaObservationsConfig.model_config">model_config（mcv_workflow.config.DaObservationsConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaOuterConfig.model_config">model_config（mcv_workflow.config.DaOuterConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DatabankConfig.model_config">model_config（mcv_workflow.config.DatabankConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataCheckConfig.model_config">model_config（mcv_workflow.config.DataCheckConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataConfig.model_config">model_config（mcv_workflow.config.DataConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataFinderConfig.model_config">model_config（mcv_workflow.config.DataFinderConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.EnvironmentConfig.model_config">model_config（mcv_workflow.config.EnvironmentConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ForecastConfig.model_config">model_config（mcv_workflow.config.ForecastConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.GraphConfig.model_config">model_config（mcv_workflow.config.GraphConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.HousekeepConfig.model_config">model_config（mcv_workflow.config.HousekeepConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.InputsConfig.model_config">model_config（mcv_workflow.config.InputsConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.LibrariesConfig.model_config">model_config（mcv_workflow.config.LibrariesConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.MainConfig.model_config">model_config（mcv_workflow.config.MainConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.model_config">model_config（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.MpsConfig.model_config">model_config（mcv_workflow.config.MpsConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ObsCheckConfig.model_config">model_config（mcv_workflow.config.ObsCheckConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.PostConfig.model_config">model_config（mcv_workflow.config.PostConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.PrepareConfig.model_config">model_config（mcv_workflow.config.PrepareConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ScenarioConfig.model_config">model_config（mcv_workflow.config.ScenarioConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SchedulingConfig.model_config">model_config（mcv_workflow.config.SchedulingConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ShellWorkload.model_config">model_config（mcv_workflow.config.ShellWorkload 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SlurmWorkload.model_config">model_config（mcv_workflow.config.SlurmWorkload 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SpinupConfig.model_config">model_config（mcv_workflow.config.SpinupConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.TaskResource.model_config">model_config（mcv_workflow.config.TaskResource 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.model_config">model_config（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig">ModelConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.MainConfig.model">model（mcv_workflow.config.MainConfig 属性）</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="api/util.html#module-mcv_workflow.build_info">mcv_workflow.build_info</a>
+</li>
+        <li><a href="api/cli.html#module-mcv_workflow.cli">mcv_workflow.cli</a>
+</li>
+        <li><a href="api/config.html#module-mcv_workflow.config">mcv_workflow.config</a>
+</li>
+        <li><a href="api/credential.html#module-mcv_workflow.credential_hooks">mcv_workflow.credential_hooks</a>
+</li>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.admin">mcv_workflow.flow.admin</a>
+</li>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.base">mcv_workflow.flow.base</a>
+</li>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.da">mcv_workflow.flow.da</a>
+</li>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.fcst">mcv_workflow.flow.fcst</a>
+</li>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.post">mcv_workflow.flow.post</a>
+</li>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.prepare">mcv_workflow.flow.prepare</a>
+</li>
+        <li><a href="api/workflow.html#module-mcv_workflow.flow.system">mcv_workflow.flow.system</a>
+</li>
+        <li><a href="api/hooks.html#module-mcv_workflow.hooks">mcv_workflow.hooks</a>
+</li>
+        <li><a href="api/hooks.html#module-mcv_workflow.hooks.engine">mcv_workflow.hooks.engine</a>
+</li>
+        <li><a href="api/resources.html#module-mcv_workflow.resources">mcv_workflow.resources</a>
+</li>
+        <li><a href="api/util.html#module-mcv_workflow.util">mcv_workflow.util</a>
+</li>
+      </ul></li>
+      <li><a href="api/config.html#mcv_workflow.config.MpsConfig">MpsConfig（mcv_workflow.config 中的类）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.name">name（mcv_workflow.flow.system.McvGfsSystem 属性）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookContext.node">node（mcv_workflow.hooks.engine.EngineHookContext 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.nslot">nslot（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaGridConfig.nx">nx（mcv_workflow.config.DaGridConfig 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.nx">nx（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaGridConfig.ny">ny（mcv_workflow.config.DaGridConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.ny">ny（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.nz">nz（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.prepare.PrepareComponent.obs">obs() （mcv_workflow.flow.prepare.PrepareComponent 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaObservationsConfig.obs_decision_reasons">obs_decision_reasons（mcv_workflow.config.DaObservationsConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ObsCheckConfig">ObsCheckConfig（mcv_workflow.config 中的类）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.ForecastConfig.output_interval">output_interval（mcv_workflow.config.ForecastConfig 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.output_interval">output_interval（mcv_workflow.flow.post.DataComponent 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.output_repo_base_dir">output_repo_base_dir（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.post">post() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.post_data_enabled">post_data_enabled（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.PostConfig">PostConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.prepare">prepare() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.admin.AdminComponent.prepare_component">prepare_component（mcv_workflow.flow.admin.AdminComponent 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.prepare_component">prepare_component（mcv_workflow.flow.system.McvGfsSystem 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.prepare.PrepareComponent">PrepareComponent（mcv_workflow.flow.prepare 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.PrepareConfig">PrepareConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.project_base_dir">project_base_dir（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry.register">register() （mcv_workflow.hooks.BaseHookRegistry 方法）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.register_engine_hook">register_engine_hook()（在 mcv_workflow.hooks.engine 模块中）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.relax_zone">relax_zone（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/credential.html#mcv_workflow.credential_hooks.render_workflow_credential">render_workflow_credential()（在 mcv_workflow.credential_hooks 模块中）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.run_base_dir">run_base_dir（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig.run_tasks_per_node">run_tasks_per_node（mcv_workflow.config.DaConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ForecastConfig.run_tasks_per_node">run_tasks_per_node（mcv_workflow.config.ForecastConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig.sat_cloud">sat_cloud（mcv_workflow.config.DaConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ScenarioConfig">ScenarioConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SchedulingConfig.scheduling_type">scheduling_type（mcv_workflow.config.SchedulingConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SchedulingConfig">SchedulingConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.scheduling">scheduling（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.script_invoke_mode">script_invoke_mode（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.setup">setup() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ShellWorkload">ShellWorkload（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataFinderConfig.sleep_seconds_for_check">sleep_seconds_for_check（mcv_workflow.config.DataFinderConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataFinderConfig.sleep_seconds_for_next_time">sleep_seconds_for_next_time（mcv_workflow.config.DataFinderConfig 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig.slot_incr">slot_incr（mcv_workflow.config.DaConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.slot_labels">slot_labels（mcv_workflow.config.WorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DaConfig.slot_limit">slot_limit（mcv_workflow.config.DaConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.slot_time_strings">slot_time_strings() （mcv_workflow.config.WorkflowConfig 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig.slot_times">slot_times() （mcv_workflow.config.WorkflowConfig 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SlurmWorkload">SlurmWorkload（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ModelConfig.spec_exp">spec_exp（mcv_workflow.config.ModelConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SpinupConfig">SpinupConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.SchedulingConfig.start_date">start_date（mcv_workflow.config.SchedulingConfig 属性）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.steps">steps() （mcv_workflow.flow.post.DataComponent 方法）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.EngineHookPoint.SUITE_SETUP">SUITE_SETUP（mcv_workflow.hooks.engine.EngineHookPoint 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.TaskResource">TaskResource（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.system.McvGfsSystem.time_triggers">time_triggers() （mcv_workflow.flow.system.McvGfsSystem 方法）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataCheckConfig.timeout_seconds">timeout_seconds（mcv_workflow.config.DataCheckConfig 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.CycleConfig.time">time（mcv_workflow.config.CycleConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.HousekeepConfig.time">time（mcv_workflow.config.HousekeepConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ForecastConfig.traj_save_time">traj_save_time（mcv_workflow.config.ForecastConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.BaseHookRegistry.unregister">unregister() （mcv_workflow.hooks.BaseHookRegistry 方法）</a>
+</li>
+      <li><a href="api/hooks.html#mcv_workflow.hooks.engine.unregister_engine_hook">unregister_engine_hook()（在 mcv_workflow.hooks.engine 模块中）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/workflow.html#mcv_workflow.flow.fcst.FcstComponent.upload">upload() （mcv_workflow.flow.fcst.FcstComponent 方法）</a>
+</li>
+      <li><a href="api/workflow.html#mcv_workflow.flow.post.DataComponent.upload">upload() （mcv_workflow.flow.post.DataComponent 方法）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.DaObservationsConfig.validate_obs_decision_reasons">validate_obs_decision_reasons()（mcv_workflow.config.DaObservationsConfig 类方法）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/util.html#mcv_workflow.build_info.BuildInfo.version">version（mcv_workflow.build_info.BuildInfo 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.SlurmWorkload.wckey">wckey（mcv_workflow.config.SlurmWorkload 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.workflow_mode">workflow_mode（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.workflow_name">workflow_name（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.workflow_repo_base_dir">workflow_repo_base_dir（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/config.html#mcv_workflow.config.WorkflowConfig">WorkflowConfig（mcv_workflow.config 中的类）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.AmvQcConfig.workload">workload（mcv_workflow.config.AmvQcConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.BaseWorkflowConfig.workload">workload（mcv_workflow.config.BaseWorkflowConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.DataConfig.workload">workload（mcv_workflow.config.DataConfig 属性）</a>
+</li>
+      <li><a href="api/config.html#mcv_workflow.config.ForecastConfig.workload">workload（mcv_workflow.config.ForecastConfig 属性）</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, cemc-oper.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    由 <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0创建。
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  使用 <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0构建.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+build_time: 2026-12-07T15:48:12+08:00
+src_repo: mcv-workflow
+src_commit: a06f0bd8ce95bd7a17128f90316baedba69e9ebb
+src_branch: master
+src_dirty: true
